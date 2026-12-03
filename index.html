@@ -13,30 +13,30 @@
   --tile:rgba(148,163,184,.13);
   --ok:#163A2E; --mid:#3B3517; --high:#4A2F17; --ext:#4C1F26; --cell-ink:#F1F5F9;
   --f-display:"Plus Jakarta Sans",Inter,system-ui,sans-serif; --f-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --ease:cubic-bezier(.23,1,.32,1); --r:12px; --prose:720px; --media:1320px; --wide:1320px;
+  --ease:cubic-bezier(.23,1,.32,1); --r:12px; --prose:720px; --media:1200px; --wide:1200px;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg)}
 body{background:radial-gradient(60vw 50vh at 85% 0%,rgba(29,78,216,.22),transparent 70%) fixed,radial-gradient(50vw 50vh at 0% 100%,rgba(15,118,110,.16),transparent 70%) fixed,var(--bg);color:var(--muted);font:17px/1.7 var(--f-body);margin:0;-webkit-font-smoothing:antialiased;position:relative;isolation:isolate}
-/* slow drifting blueprint tile behind everything */
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+/* animated background: drifting blueprint grid (scroll-linked) + moving aurora light */
+.bgfx{position:fixed;left:0;right:0;top:0;height:calc(100vh + 192px);z-index:-1;pointer-events:none;will-change:transform}
+.bgfx::before{content:"";position:absolute;inset:0;
   background-image:
-    radial-gradient(circle at 1px 1px,var(--tile) 1.2px,transparent 1.6px),
-    linear-gradient(var(--tile),var(--tile)),linear-gradient(var(--tile),var(--tile));
+    radial-gradient(circle at 1.5px 1.5px,rgba(148,163,184,.30) 1.4px,transparent 2px),
+    linear-gradient(rgba(148,163,184,.10),rgba(148,163,184,.10)),linear-gradient(rgba(148,163,184,.10),rgba(148,163,184,.10));
   background-size:48px 48px,96px 1px,1px 96px;
-  background-position:0 0,0 0,0 0;
-  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 85%);
-  animation:drift 60s linear infinite}
-@keyframes drift{to{background-position:96px 96px,96px 96px,96px 96px}}
-.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.aurora i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.38;mix-blend-mode:screen;will-change:transform}
-.aurora i:nth-child(1){background:radial-gradient(closest-side,#1D4ED8,transparent);left:-15vmax;top:-20vmax;animation:float1 38s ease-in-out infinite alternate}
-.aurora i:nth-child(2){background:radial-gradient(closest-side,#0F766E,transparent);right:-20vmax;top:20vh;animation:float2 46s ease-in-out infinite alternate}
-.aurora i:nth-child(3){background:radial-gradient(closest-side,#4338CA,transparent);left:20vw;bottom:-30vmax;opacity:.28;animation:float3 52s ease-in-out infinite alternate}
-@keyframes float1{to{transform:translate(30vw,25vh) scale(1.15)}}
-@keyframes float2{to{transform:translate(-35vw,-10vh) scale(.9)}}
-@keyframes float3{to{transform:translate(25vw,-35vh) scale(1.2)}}
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 60%,rgba(0,0,0,.35) 100%);mask-image:linear-gradient(180deg,#000 0%,#000 60%,rgba(0,0,0,.35) 100%);
+  animation:drift 24s linear infinite}
+@keyframes drift{from{background-position:0 0,0 0,0 0}to{background-position:96px 96px,96px 96px,96px 96px}}
+.aurora{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(70px);opacity:.6;mix-blend-mode:screen;will-change:transform}
+.aurora i:nth-child(1){background:radial-gradient(closest-side,#2563EB,transparent);left:-12vmax;top:-18vmax;animation:float1 22s ease-in-out infinite alternate}
+.aurora i:nth-child(2){background:radial-gradient(closest-side,#0D9488,transparent);right:-18vmax;top:25vh;animation:float2 26s ease-in-out infinite alternate}
+.aurora i:nth-child(3){background:radial-gradient(closest-side,#6D28D9,transparent);left:25vw;bottom:-28vmax;opacity:.45;animation:float3 30s ease-in-out infinite alternate}
+@keyframes float1{to{transform:translate(35vw,30vh) scale(1.2)}}
+@keyframes float2{to{transform:translate(-40vw,-15vh) scale(.85)}}
+@keyframes float3{to{transform:translate(20vw,-40vh) scale(1.25)}}
 strong,b{color:var(--ink)}
 p{color:var(--muted)}
 h1,h2,h3{font-family:var(--f-display);color:var(--ink);text-wrap:balance;margin:0;letter-spacing:-.02em}
@@ -80,24 +80,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* page sections */
 .sec{padding-block:64px;border-bottom:1px solid var(--line)}
+.sec:has(+ .wide){border-bottom:0;padding-bottom:28px}
+.wide + .sec{margin-top:24px}
 .sec:last-of-type{border-bottom:0}
 .sec > * + *{margin-top:28px}
 .sec-head{display:grid;gap:12px}
 
-/* wide screens: heading rail on the left, content on the right */
+/* one shared container: every heading, paragraph and figure starts on the same left edge */
 .sec.col > p,.sec.col > .stack,.sec.col > .need{max-width:72ch}
+.sec.col > .sec-head{max-width:60ch}
+.proto,.wdm{max-width:1000px}
 @media (min-width:1100px){
-  .sec.col{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2.4fr);column-gap:clamp(40px,5vw,96px);align-items:start}
-  .sec.col > *{grid-column:2}
-  .sec.col > .sec-head{grid-column:1;grid-row:1 / span 30;position:sticky;top:96px}
-  .sec.col > .sec-head + *{margin-top:0}
-  .sec.col > .sec-head h2{font-size:clamp(1.7rem,2.3vw,2.3rem)}
-  .hero .col{padding-block:120px 96px}
+  .hero .col{padding-block:112px 88px}
   .grid3{gap:24px}
   .persp{gap:28px}
   .pcard{padding:32px}
+  .sec{padding-block:72px}
 }
-@media (min-width:1500px){ .grid3.auto{grid-template-columns:repeat(3,minmax(0,1fr))} }
 /* page enter */
 [data-page]:not([hidden]) .enter{animation:rise .7s var(--ease) both}
 [data-page]:not([hidden]) .enter.d1{animation-delay:.06s}
@@ -238,11 +237,15 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
+  .bgfx::before{animation:drift 48s linear infinite!important}
+  .aurora i:nth-child(1){animation:float1 40s ease-in-out infinite alternate!important}
+  .aurora i:nth-child(2){animation:float2 46s ease-in-out infinite alternate!important}
+  .aurora i:nth-child(3){animation:float3 52s ease-in-out infinite alternate!important}
 }
 </style>
 </head><body>
 
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="bgfx" aria-hidden="true"></div>
 <nav class="nav" aria-label="Main">
   <div class="wide">
     <a class="brand" href="#about"><i aria-hidden="true"></i>Andres Gidluck</a>
@@ -652,6 +655,11 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
     window.scrollTo(0,0);
   }
   window.addEventListener("hashchange",show);show();
+
+  // ---- background parallax: grid scrolls a little slower than the page ----
+  var bg=document.querySelector(".bgfx"),tick=false;
+  function par(){tick=false;if(bg)bg.style.transform="translate3d(0,"+(-((window.scrollY*0.35)%96)).toFixed(1)+"px,0)"}
+  window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});par();
 
   // ---- lightbox ----
   var lb=null;
