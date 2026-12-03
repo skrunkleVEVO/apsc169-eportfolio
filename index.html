@@ -13,7 +13,7 @@
   --tile:rgba(148,163,184,.13);
   --ok:#163A2E; --mid:#3B3517; --high:#4A2F17; --ext:#4C1F26; --cell-ink:#F1F5F9;
   --f-display:"Plus Jakarta Sans",Inter,system-ui,sans-serif; --f-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --ease:cubic-bezier(.23,1,.32,1); --r:12px; --prose:720px; --media:960px;
+  --ease:cubic-bezier(.23,1,.32,1); --r:12px; --prose:720px; --media:1320px; --wide:1320px;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -29,16 +29,24 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 85%);
   animation:drift 60s linear infinite}
 @keyframes drift{to{background-position:96px 96px,96px 96px,96px 96px}}
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.38;mix-blend-mode:screen;will-change:transform}
+.aurora i:nth-child(1){background:radial-gradient(closest-side,#1D4ED8,transparent);left:-15vmax;top:-20vmax;animation:float1 38s ease-in-out infinite alternate}
+.aurora i:nth-child(2){background:radial-gradient(closest-side,#0F766E,transparent);right:-20vmax;top:20vh;animation:float2 46s ease-in-out infinite alternate}
+.aurora i:nth-child(3){background:radial-gradient(closest-side,#4338CA,transparent);left:20vw;bottom:-30vmax;opacity:.28;animation:float3 52s ease-in-out infinite alternate}
+@keyframes float1{to{transform:translate(30vw,25vh) scale(1.15)}}
+@keyframes float2{to{transform:translate(-35vw,-10vh) scale(.9)}}
+@keyframes float3{to{transform:translate(25vw,-35vh) scale(1.2)}}
 strong,b{color:var(--ink)}
 p{color:var(--muted)}
 h1,h2,h3{font-family:var(--f-display);color:var(--ink);text-wrap:balance;margin:0;letter-spacing:-.02em}
-h1{font-size:clamp(2.3rem,5.2vw,3.5rem);line-height:1.06;font-weight:800}
+h1{font-size:clamp(2.3rem,5.4vw,4.6rem);line-height:1.04;font-weight:800;max-width:18ch}
 h2{font-size:clamp(1.55rem,3vw,2rem);line-height:1.2;font-weight:700}
 h3{font-size:1.12rem;line-height:1.35;font-weight:700;letter-spacing:-.01em}
 p{margin:0}
 a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.col{max-width:var(--prose);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.col{max-width:var(--wide);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wide{max-width:var(--media);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .kicker{font:600 .78rem/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
 .muted{color:var(--muted)}
@@ -65,7 +73,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes breathe{from{opacity:.75;transform:translateX(-56%) scale(.95)}to{opacity:1;transform:translateX(-44%) scale(1.05)}}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,rgba(15,19,26,.6));pointer-events:none}
-.hero .col{position:relative;z-index:1;padding-block:88px 72px;display:grid;gap:20px}
+.hero .col{position:relative;z-index:1;padding-block:88px 72px;display:grid;gap:22px}
 .lede{font-size:clamp(1.1rem,2vw,1.28rem);line-height:1.6;color:var(--muted);max-width:36em}
 .byline{display:flex;flex-wrap:wrap;gap:8px}
 .pill{display:inline-flex;align-items:center;font:500 .82rem var(--f-body);padding:5px 12px;border-radius:99px;border:1px solid var(--line);border-top-color:var(--line-top);background:color-mix(in srgb,var(--surface) 80%,transparent);color:var(--muted)}
@@ -76,6 +84,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sec > * + *{margin-top:28px}
 .sec-head{display:grid;gap:12px}
 
+/* wide screens: heading rail on the left, content on the right */
+.sec.col > p,.sec.col > .stack,.sec.col > .need{max-width:72ch}
+@media (min-width:1100px){
+  .sec.col{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2.4fr);column-gap:clamp(40px,5vw,96px);align-items:start}
+  .sec.col > *{grid-column:2}
+  .sec.col > .sec-head{grid-column:1;grid-row:1 / span 30;position:sticky;top:96px}
+  .sec.col > .sec-head + *{margin-top:0}
+  .sec.col > .sec-head h2{font-size:clamp(1.7rem,2.3vw,2.3rem)}
+  .hero .col{padding-block:120px 96px}
+  .grid3{gap:24px}
+  .persp{gap:28px}
+  .pcard{padding:32px}
+}
+@media (min-width:1500px){ .grid3.auto{grid-template-columns:repeat(3,minmax(0,1fr))} }
 /* page enter */
 [data-page]:not([hidden]) .enter{animation:rise .7s var(--ease) both}
 [data-page]:not([hidden]) .enter.d1{animation-delay:.06s}
@@ -86,8 +108,22 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* figures & frames */
 figure{margin:0;display:grid;gap:10px;min-width:0}
 .frame{position:relative;overflow:hidden;border-radius:var(--r);background:var(--sunk);border:1px solid var(--line);border-top-color:var(--line-top);box-shadow:0 12px 32px -16px rgba(0,0,0,.6)}
-.frame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
-.frame:hover img{transform:scale(1.025)}
+.frame{transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s var(--ease)}
+.frame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .5s var(--ease);filter:saturate(.92)}
+.frame.zoomable{cursor:zoom-in}
+.frame.zoomable::after{content:"⤢";position:absolute;right:10px;top:10px;width:32px;height:32px;display:grid;place-items:center;border-radius:99px;font-size:15px;color:var(--ink);background:rgba(15,19,26,.7);border:1px solid var(--line-top);backdrop-filter:blur(6px);opacity:0;transform:scale(.85);transition:opacity .25s var(--ease),transform .3s var(--ease)}
+.frame.zoomable:hover{transform:translateY(-4px);border-color:rgba(110,155,255,.45);box-shadow:0 24px 48px -20px rgba(0,0,0,.8),0 0 0 1px rgba(110,155,255,.18),0 0 40px -10px rgba(45,212,191,.35)}
+.frame.zoomable:hover img{transform:scale(1.05);filter:saturate(1.08)}
+.frame.zoomable:hover::after{opacity:1;transform:none}
+.frame.zoomable:active{transform:translateY(-1px) scale(.99)}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(6,9,14,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:zoom-out;opacity:0;transition:opacity .28s var(--ease)}
+.lb.open{opacity:1}
+.lb figure{max-width:min(1400px,100%);max-height:100%;display:grid;gap:12px;justify-items:center;transform:scale(.94) translateY(10px);transition:transform .38s var(--ease)}
+.lb.open figure{transform:none}
+.lb img{max-width:100%;max-height:calc(100vh - 140px);width:auto;height:auto;border-radius:var(--r);box-shadow:0 40px 100px -30px #000;border:1px solid var(--line-top);background:#fff}
+.lb figcaption{max-width:80ch;text-align:center;color:var(--muted)}
+.lb .x{position:fixed;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:99px;border:1px solid var(--line-top);background:var(--surface);color:var(--ink);font-size:20px;cursor:pointer}
 .frame.r43{aspect-ratio:4/3}.frame.r169{aspect-ratio:16/9}.frame.r34{aspect-ratio:3/4}.frame.auto img{height:auto;object-fit:contain}
 .frame.white{background:#fff}
 figcaption{font-size:.86rem;line-height:1.55;color:var(--muted)}
@@ -100,7 +136,7 @@ figcaption b{color:var(--ink);font-weight:600;margin-right:4px}
 /* about */
 .portrait{width:112px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:800 2.1rem var(--f-display);color:var(--ink);background:linear-gradient(135deg,#1D4ED8,#0F766E);border:1px solid var(--line-top);box-shadow:0 0 0 6px rgba(110,155,255,.08),0 20px 50px -20px rgba(29,78,216,.8);overflow:hidden;max-width:100%}
 .portrait img{width:100%;height:100%;object-fit:cover}
-.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-block:28px;border-top:1px solid var(--line)}
+.build{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:28px;border-top:1px solid var(--line)}
 .build:first-of-type{border-top:0;padding-top:0}
 .build .tag{font-size:.82rem;color:var(--faint);font-weight:500}
 .build h3 a{color:var(--ink);text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;transition:background-size .35s var(--ease)}
@@ -206,6 +242,7 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
 </style>
 </head><body>
 
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav class="nav" aria-label="Main">
   <div class="wide">
     <a class="brand" href="#about"><i aria-hidden="true"></i>Andres Gidluck</a>
@@ -243,13 +280,13 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
   </section>
 
   <section class="sec wide">
-    <div class="sec-head" style="max-width:var(--prose)">
+    <div class="sec-head">
       <p class="kicker">Selected personal builds</p>
       <h2>Tools I built to fix my own problems</h2>
     </div>
     <div>
       <article class="build">
-        <div class="frame r169 placeholder"><span>Triaj screenshot</span></div>
+        <figure><div class="frame r169"><img src="img/app-triaj.jpg" alt="Triaj web app: the Now view with the next task, a focus timer and the day ahead" style="object-fit:cover;object-position:top"></div><figcaption>Triaj web app: the Now view with the next task, a focus timer and the day ahead.</figcaption></figure>
         <div class="stack" style="gap:8px">
           <p class="tag">Semester &amp; focus planner</p>
           <h3><a href="https://github.com/skrunkleVEVO/triaj" target="_blank" rel="noopener">Triaj ↗</a></h3>
@@ -257,7 +294,7 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
         </div>
       </article>
       <article class="build">
-        <div class="frame r169 placeholder"><span>AuraFlow screenshot</span></div>
+        <figure><div class="frame r169"><img src="img/app-auraflow.jpg" alt="AuraFlow app icon (Android app, installed from the GitHub release APK)" style="object-fit:cover;object-position:top"></div><figcaption>AuraFlow app icon (Android app, installed from the GitHub release APK).</figcaption></figure>
         <div class="stack" style="gap:8px">
           <p class="tag">Android focus utility</p>
           <h3><a href="https://github.com/skrunkleVEVO/AuraFLow" target="_blank" rel="noopener">AuraFlow ↗</a></h3>
@@ -265,7 +302,7 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
         </div>
       </article>
       <article class="build">
-        <div class="frame r169 placeholder"><span>SomeFolio screenshot</span></div>
+        <figure><div class="frame r169"><img src="img/app-somefolio.jpg" alt="SomeFolio home screen: category search and a guided empty shelf" style="object-fit:cover;object-position:top"></div><figcaption>SomeFolio home screen: category search and a guided empty shelf.</figcaption></figure>
         <div class="stack" style="gap:8px">
           <p class="tag">Offline-first media tracker (PWA)</p>
           <h3><a href="https://github.com/skrunkleVEVO/SomeFolio" target="_blank" rel="noopener">SomeFolio ↗</a></h3>
@@ -273,7 +310,7 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
         </div>
       </article>
       <article class="build">
-        <div class="frame r169 placeholder"><span>PixelRoom screenshot</span></div>
+        <figure><div class="frame r169"><img src="img/app-pixelroom.jpg" alt="PixelRoom start screen: edit a photo, make a collage, or compress photos" style="object-fit:cover;object-position:top"></div><figcaption>PixelRoom start screen: edit a photo, make a collage, or compress photos.</figcaption></figure>
         <div class="stack" style="gap:8px">
           <p class="tag">In-browser photo editor &amp; compressor</p>
           <h3><a href="https://github.com/skrunkleVEVO/pixelroom" target="_blank" rel="noopener">PixelRoom ↗</a></h3>
@@ -354,7 +391,7 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
 
   <!-- 2 Perspectives -->
   <section class="sec wide">
-    <div class="sec-head" style="max-width:var(--prose);margin-inline:auto;width:100%">
+    <div class="sec-head">
       <p class="kicker">Two perspectives</p>
       <h2>What the final design means, depending on who you are</h2>
     </div>
@@ -615,6 +652,25 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
     window.scrollTo(0,0);
   }
   window.addEventListener("hashchange",show);show();
+
+  // ---- lightbox ----
+  var lb=null;
+  function closeLb(){if(!lb)return;var el=lb;lb=null;el.classList.remove("open");document.removeEventListener("keydown",onKey);setTimeout(function(){el.remove()},reduce?0:300)}
+  function onKey(e){if(e.key==="Escape")closeLb()}
+  function openLb(img){
+    var fig=img.closest("figure"),cap=fig&&fig.querySelector("figcaption");
+    lb=document.createElement("div");lb.className="lb";lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.setAttribute("aria-label","Enlarged image");
+    lb.innerHTML='<button class="x" type="button" aria-label="Close">×</button><figure><img alt=""><figcaption></figcaption></figure>';
+    lb.querySelector("img").src=img.currentSrc||img.src;lb.querySelector("img").alt=img.alt;
+    if(cap)lb.querySelector("figcaption").innerHTML=cap.innerHTML;else lb.querySelector("figcaption").remove();
+    lb.addEventListener("click",closeLb);document.addEventListener("keydown",onKey);
+    document.body.appendChild(lb);requestAnimationFrame(function(){lb&&lb.classList.add("open")});lb.querySelector(".x").focus();
+  }
+  document.querySelectorAll(".frame img").forEach(function(img){
+    var f=img.closest(".frame");f.classList.add("zoomable");f.setAttribute("tabindex","0");f.setAttribute("role","button");f.setAttribute("aria-label","Enlarge: "+img.alt);
+    f.addEventListener("click",function(){openLb(img)});
+    f.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openLb(img)}});
+  });
 
   // ---- WDM ----
   var crit=["Safety","Accessibility","Travel efficiency","Weather resilience","Feasibility","Sustainability"];
