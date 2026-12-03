@@ -69,14 +69,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero::before{content:"";position:absolute;width:900px;height:600px;max-width:none;left:50%;top:-220px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(29,78,216,.32),rgba(15,118,110,.12) 60%,transparent);filter:blur(40px);pointer-events:none;animation:breathe 14s ease-in-out infinite alternate}
 @keyframes breathe{from{opacity:.75}to{opacity:1}}
 .hero canvas{display:none}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,rgba(15,19,26,.6));pointer-events:none}
+.hero::after{content:none}
 .hero .col{position:relative;z-index:1;padding-block:88px 72px;display:grid;gap:22px}
 .lede{font-size:clamp(1.1rem,2vw,1.28rem);line-height:1.6;color:var(--muted);max-width:36em}
 .byline{display:flex;flex-wrap:wrap;gap:8px}
 .pill{display:inline-flex;align-items:center;font:500 .82rem var(--f-body);padding:5px 12px;border-radius:99px;border:1px solid var(--line);border-top-color:var(--line-top);background:color-mix(in srgb,var(--surface) 80%,transparent);color:var(--muted)}
 
 /* page sections */
-.sec{padding-block:64px;border-bottom:1px solid var(--line)}
+.sec{padding-block:64px;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(148,163,184,.14) 25%,rgba(148,163,184,.14) 75%,transparent) 1}
 .sec:has(+ .wide){border-bottom:0;padding-bottom:28px}
 .wide + .sec{margin-top:24px}
 .sec:last-of-type{border-bottom:0}
@@ -217,7 +217,7 @@ table.risk td{padding:8px;border-radius:6px;vertical-align:top;color:var(--cell-
 .ritem .q{font:700 1rem var(--f-display)}
 .ritem .q small{display:block;font:500 .8rem var(--f-body);color:var(--faint);margin-top:2px}
 .ritem ul{margin:0;padding-left:1.1em;color:var(--muted);display:grid;gap:4px;font-size:.95rem}
-footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px solid var(--line)}
+footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(148,163,184,.14) 25%,rgba(148,163,184,.14) 75%,transparent) 1}
 
 @media (max-width:1100px){
   .builds{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -549,7 +549,7 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
   </div>
 
   <!-- 5 Risk & implementation -->
-  <section class="sec col" style="margin-top:32px;border-top:1px solid var(--line)">
+  <section class="sec col" style="margin-top:32px;border-top:1px solid transparent">
     <div class="sec-head">
       <p class="kicker">Risk &amp; implementation · my lead areas</p>
       <h2>Making sure it can actually be built</h2>
@@ -581,7 +581,7 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
     <figure><div class="frame auto white"><img src="img/causal-loop.jpg" alt="Causal loop diagram linking drainage, traction, safety and pedestrian use"></div><figcaption><b>Fig 22.</b>Causal loop diagram of 18 campus mobility variables. Better drainage, traction and lighting mean fewer slips and more people using the route, which justifies maintaining it, balanced by crowding and wear.</figcaption></figure>
   </div>
 
-  <section class="sec col" style="margin-top:32px;border-top:1px solid var(--line)">
+  <section class="sec col" style="margin-top:32px;border-top:1px solid transparent">
     <div class="sec-head">
       <p class="kicker">Outcome</p>
       <h2>A passive, buildable answer to a steep, icy campus</h2>
