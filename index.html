@@ -84,7 +84,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* profile card: photo kept small; the card is about skills, work and contact */
 .profile{display:grid;gap:18px;padding:24px;border-radius:18px;border:1px solid var(--line);border-top-color:var(--line-top);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 45%),color-mix(in srgb,var(--surface) 88%,transparent);box-shadow:0 24px 60px -30px rgba(0,0,0,.8)}
 .profile-top{display:flex;align-items:center;gap:16px}
-.profile-top img{width:84px;height:105px;object-fit:cover;border-radius:12px;border:1px solid var(--line-top);flex:none}
+.profile-top img{width:96px;height:120px;object-fit:cover;border-radius:12px;border:1px solid var(--line-top);flex:none}
 .profile-top b{display:block;font:700 1.15rem var(--f-display);color:var(--ink)}
 .profile-top span{font-size:.9rem;color:var(--muted)}
 .profile dl{margin:0;display:grid;gap:12px}
@@ -162,7 +162,14 @@ figcaption b{color:var(--ink);font-weight:600;margin-right:4px}
 /* about */
 .portrait{width:112px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:800 2.1rem var(--f-display);color:var(--ink);background:linear-gradient(135deg,#1D4ED8,#0F766E);border:1px solid var(--line-top);box-shadow:0 0 0 6px rgba(110,155,255,.08),0 20px 50px -20px rgba(29,78,216,.8);overflow:hidden;max-width:100%}
 .portrait img{width:100%;height:100%;object-fit:cover}
-.builds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:stretch}
+.builds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.devs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.devs .build-dev{grid-column:auto;flex-direction:column;gap:16px}
+.devs .appicon{flex:none;width:96px}
+.devs .devthumb{flex:none;width:100%;max-width:none;aspect-ratio:16/6}
+.devthumb{flex:0 0 168px;width:168px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.devthumb img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+table.risk{background:var(--sunk);border-radius:var(--r)}
 .build{display:flex;flex-direction:column;gap:18px;padding:18px;background:var(--surface);border:1px solid var(--line);border-top-color:rgba(148,163,184,.22);border-radius:16px}
 .build figure{margin:0}
 .build-dev{grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:24px;padding:22px}
@@ -251,12 +258,14 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
 
 @media (max-width:1100px){
   .builds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .devs{grid-template-columns:1fr}
 }
 @media (max-width:760px){
   .persp,.grid2{grid-template-columns:1fr}
   .builds{grid-template-columns:1fr}
   .build-dev{flex-direction:column}
   .appicon{flex-basis:auto;width:88px}
+  .devthumb{flex-basis:auto;width:100%}
   .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .figures-row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .figures-row div:nth-child(3){padding-left:0;border-left:0}
@@ -310,7 +319,7 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
       <aside class="hero-side enter d2" aria-label="Profile">
         <div class="profile">
           <div class="profile-top">
-            <img src="img/headshot.jpg" alt="Andres Gidluck" width="84" height="105">
+            <img src="img/headshot.jpg" alt="Andres Gidluck" width="96" height="120">
             <div><b>Andres Gidluck</b><span>Engineering student, UBC Okanagan</span></div>
           </div>
           <dl>
@@ -369,12 +378,15 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
           <p class="muted">Fast social framing, collages and compression to a target file size, all in the browser. Photos stay local, with no uploads and no metadata leaks.</p>
         </div>
       </article>
-      <article class="build">
-        <figure><div class="frame r169"><img src="img/app-formatnt.jpg" alt="FormatNT editor: a clip trimmed between in and out handles and cropped to 9:16" style="object-fit:cover;object-position:top"></div></figure>
+    </div>
+    <div class="devs">
+      <article class="build build-dev">
+        <div class="devthumb"><img src="img/app-formatnt.jpg" alt="FormatNT editor screen"></div>
         <div class="stack" style="gap:8px">
-          <p class="tag">Local media toolkit <span class="pill">Under development</span></p>
+          <p class="tag">Desktop media toolkit <span class="pill">Under development</span></p>
           <h3>FormatNT</h3>
-          <p class="muted">A keyboard-driven desktop toolkit that downloads from 1000+ sites, converts any format to any other, compresses to an exact file size, and trims, crops or speeds up clips. Everything runs locally, GPU-accelerated when available.</p>
+          <p class="muted">FormatNT is a keyboard-driven desktop toolkit for everyday media jobs. It downloads video and audio from more than 1000 sites, converts any format to any other, compresses a file to an exact target size, and trims, crops, rotates or speeds up clips. Everything runs locally on your own machine, GPU-accelerated when there is one, so nothing gets uploaded.</p>
+          <p class="muted">It is still in active development. I'm refining the editor, presets and batch queue before a public release.</p>
         </div>
       </article>
       <article class="build build-dev">
@@ -679,7 +691,7 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
   </section>
 </main>
 
-<footer><div class="wide">Andres Gidluck · APSC 169 ePortfolio · UBC Okanagan 2026W1</div></footer>
+<footer><div class="wide">Andres Gidluck · APSC 169 ePortfolio · UBC Okanagan 2026W1 · <a href="mailto:andres.gidluck@gmail.com">andres.gidluck@gmail.com</a></div></footer>
 
 <script>
 (function(){
