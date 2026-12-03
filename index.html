@@ -19,24 +19,22 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg)}
 body{background:radial-gradient(60vw 50vh at 85% 0%,rgba(29,78,216,.22),transparent 70%) fixed,radial-gradient(50vw 50vh at 0% 100%,rgba(15,118,110,.16),transparent 70%) fixed,var(--bg);color:var(--muted);font:17px/1.7 var(--f-body);margin:0;-webkit-font-smoothing:antialiased;position:relative;isolation:isolate}
-/* animated background: drifting blueprint grid (scroll-linked) + moving aurora light */
-.bgfx{position:fixed;left:0;right:0;top:0;height:calc(100vh + 192px);z-index:-1;pointer-events:none;will-change:transform}
+/* ambient background: fixed blueprint grid + breathing glows + twinkling grid nodes (nothing moves or scrolls) */
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .bgfx::before{content:"";position:absolute;inset:0;
   background-image:
     radial-gradient(circle at 1.5px 1.5px,rgba(148,163,184,.30) 1.4px,transparent 2px),
-    linear-gradient(rgba(148,163,184,.10),rgba(148,163,184,.10)),linear-gradient(rgba(148,163,184,.10),rgba(148,163,184,.10));
-  background-size:48px 48px,96px 1px,1px 96px;
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 60%,rgba(0,0,0,.35) 100%);mask-image:linear-gradient(180deg,#000 0%,#000 60%,rgba(0,0,0,.35) 100%);
-  animation:drift 24s linear infinite}
-@keyframes drift{from{background-position:0 0,0 0,0 0}to{background-position:96px 96px,96px 96px,96px 96px}}
+    linear-gradient(90deg,rgba(148,163,184,.10) 1px,transparent 1px),linear-gradient(180deg,rgba(148,163,184,.10) 1px,transparent 1px);
+  background-size:48px 48px,96px 96px,96px 96px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 60%,rgba(0,0,0,.35) 100%);mask-image:linear-gradient(180deg,#000 0%,#000 60%,rgba(0,0,0,.35) 100%)}
+.bgfx b{position:absolute;width:5px;height:5px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:#99F6E4;box-shadow:0 0 6px 1px rgba(45,212,191,.7);opacity:0;animation:twinkle var(--t,6s) ease-in-out var(--d,0s) infinite}
+@keyframes twinkle{0%,100%{opacity:0}45%,55%{opacity:.85}}
 .aurora{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
-.aurora i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(70px);opacity:.6;mix-blend-mode:screen;will-change:transform}
-.aurora i:nth-child(1){background:radial-gradient(closest-side,#2563EB,transparent);left:-12vmax;top:-18vmax;animation:float1 22s ease-in-out infinite alternate}
-.aurora i:nth-child(2){background:radial-gradient(closest-side,#0D9488,transparent);right:-18vmax;top:25vh;animation:float2 26s ease-in-out infinite alternate}
-.aurora i:nth-child(3){background:radial-gradient(closest-side,#6D28D9,transparent);left:25vw;bottom:-28vmax;opacity:.45;animation:float3 30s ease-in-out infinite alternate}
-@keyframes float1{to{transform:translate(35vw,30vh) scale(1.2)}}
-@keyframes float2{to{transform:translate(-40vw,-15vh) scale(.85)}}
-@keyframes float3{to{transform:translate(20vw,-40vh) scale(1.25)}}
+.aurora i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);mix-blend-mode:screen;opacity:.4;animation:glow 15s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:radial-gradient(closest-side,#F59E0B,transparent);right:-22vmax;top:-26vmax}
+.aurora i:nth-child(2){background:radial-gradient(closest-side,#0D9488,transparent);right:-20vmax;bottom:-26vmax;animation-delay:-7.5s}
+.aurora i:nth-child(3){background:radial-gradient(closest-side,#2563EB,transparent);left:-24vmax;top:20vh;opacity:.3;animation:none}
+@keyframes glow{from{opacity:.4}to{opacity:.8}}
 strong,b{color:var(--ink)}
 p{color:var(--muted)}
 h1,h2,h3{font-family:var(--f-display);color:var(--ink);text-wrap:balance;margin:0;letter-spacing:-.02em}
@@ -249,10 +247,10 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
-  .bgfx::before{animation:drift 48s linear infinite!important}
-  .aurora i:nth-child(1){animation:float1 40s ease-in-out infinite alternate!important}
-  .aurora i:nth-child(2){animation:float2 46s ease-in-out infinite alternate!important}
-  .aurora i:nth-child(3){animation:float3 52s ease-in-out infinite alternate!important}
+  /* the ambient glows and twinkles only fade in place (no movement), so they stay on */
+  .aurora i:nth-child(1){animation:glow 15s ease-in-out infinite alternate!important}
+  .aurora i:nth-child(2){animation:glow 15s ease-in-out -7.5s infinite alternate!important}
+  .bgfx b{animation:twinkle var(--t,6s) ease-in-out var(--d,0s) infinite!important}
 }
 </style>
 </head><body>
@@ -669,10 +667,20 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
   }
   window.addEventListener("hashchange",show);show();
 
-  // ---- background parallax: grid scrolls a little slower than the page ----
-  var bg=document.querySelector(".bgfx"),tick=false;
-  function par(){tick=false;if(bg)bg.style.transform="translate3d(0,"+(-((window.scrollY*0.35)%96)).toFixed(1)+"px,0)"}
-  window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});par();
+  // ---- twinkling circuit nodes: a handful of grid intersections fade on and off in place ----
+  var bg=document.querySelector(".bgfx");
+  if(bg){
+    var cols=Math.ceil(screen.width/96)+1,rows=Math.ceil(screen.height/96)+1,used={},n=Math.min(18,Math.round(cols*rows/7));
+    for(var k=0;k<n;k++){
+      var cx=1+Math.floor(Math.random()*(cols-1)),cy=1+Math.floor(Math.random()*(rows-1)),key=cx+","+cy;
+      if(used[key]){continue}used[key]=1;
+      var dot=document.createElement("b");
+      dot.style.left=(cx*96)+"px";dot.style.top=(cy*96)+"px";
+      dot.style.setProperty("--t",(5+Math.random()*5).toFixed(1)+"s");
+      dot.style.setProperty("--d",(-Math.random()*10).toFixed(1)+"s");
+      bg.appendChild(dot);
+    }
+  }
 
   // ---- lightbox ----
   var lb=null;
