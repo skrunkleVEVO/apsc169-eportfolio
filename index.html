@@ -1,0 +1,659 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Andres Gidluck Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Andres Gidluck, first-year engineering student at UBC Okanagan. APSC 169 ePortfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: single editorial column (720px prose, 960px media), hairline dividers, topographic contour field drifting behind each page header. */
+/* Single committed dark theme: cool ink ground, elevated slate cards with top-edge light, cobalt + teal ambient glow. */
+:root{
+  --bg:#0F131A; --surface:#181E29; --sunk:#141A24; --ink:#F1F5F9; --muted:#94A3B8; --faint:#7A889C; --line:#262F40; --line-top:#3A475E;
+  --accent:#6E9BFF; --accent2:#2DD4BF; --cobalt:#1D4ED8; --teal:#0F766E; --accent-soft:rgba(110,155,255,.14); --contour:rgba(110,155,255,.17);
+  --tile:rgba(148,163,184,.13);
+  --ok:#163A2E; --mid:#3B3517; --high:#4A2F17; --ext:#4C1F26; --cell-ink:#F1F5F9;
+  --f-display:"Plus Jakarta Sans",Inter,system-ui,sans-serif; --f-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1); --r:12px; --prose:720px; --media:960px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:radial-gradient(60vw 50vh at 85% 0%,rgba(29,78,216,.22),transparent 70%) fixed,radial-gradient(50vw 50vh at 0% 100%,rgba(15,118,110,.16),transparent 70%) fixed,var(--bg);color:var(--muted);font:17px/1.7 var(--f-body);margin:0;-webkit-font-smoothing:antialiased;position:relative;isolation:isolate}
+/* slow drifting blueprint tile behind everything */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 1px 1px,var(--tile) 1.2px,transparent 1.6px),
+    linear-gradient(var(--tile),var(--tile)),linear-gradient(var(--tile),var(--tile));
+  background-size:48px 48px,96px 1px,1px 96px;
+  background-position:0 0,0 0,0 0;
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 85%);
+  animation:drift 60s linear infinite}
+@keyframes drift{to{background-position:96px 96px,96px 96px,96px 96px}}
+strong,b{color:var(--ink)}
+p{color:var(--muted)}
+h1,h2,h3{font-family:var(--f-display);color:var(--ink);text-wrap:balance;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.3rem,5.2vw,3.5rem);line-height:1.06;font-weight:800}
+h2{font-size:clamp(1.55rem,3vw,2rem);line-height:1.2;font-weight:700}
+h3{font-size:1.12rem;line-height:1.35;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.col{max-width:var(--prose);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wide{max-width:var(--media);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.kicker{font:600 .78rem/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.stack{display:grid;gap:18px}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wide{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding-block:12px}
+.brand{font:700 1rem var(--f-display);color:var(--ink);text-decoration:none;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block;box-shadow:0 0 0 0 var(--accent);animation:pulse 3.2s var(--ease) infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
+.tabs{display:flex;gap:2px;flex-wrap:wrap}
+.tabs a{position:relative;color:var(--muted);text-decoration:none;font:500 .92rem var(--f-body);padding:8px 12px;transition:color .2s var(--ease)}
+.tabs a::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:center;transition:transform .32s var(--ease)}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current="page"]{color:var(--ink)}
+.tabs a[aria-current="page"]::after{transform:scaleX(1)}
+
+/* hero with contour field */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;width:900px;height:600px;max-width:none;left:50%;top:-220px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(29,78,216,.32),rgba(15,118,110,.12) 60%,transparent);filter:blur(40px);pointer-events:none;animation:breathe 14s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.75;transform:translateX(-56%) scale(.95)}to{opacity:1;transform:translateX(-44%) scale(1.05)}}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,rgba(15,19,26,.6));pointer-events:none}
+.hero .col{position:relative;z-index:1;padding-block:88px 72px;display:grid;gap:20px}
+.lede{font-size:clamp(1.1rem,2vw,1.28rem);line-height:1.6;color:var(--muted);max-width:36em}
+.byline{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;font:500 .82rem var(--f-body);padding:5px 12px;border-radius:99px;border:1px solid var(--line);border-top-color:var(--line-top);background:color-mix(in srgb,var(--surface) 80%,transparent);color:var(--muted)}
+
+/* page sections */
+.sec{padding-block:64px;border-bottom:1px solid var(--line)}
+.sec:last-of-type{border-bottom:0}
+.sec > * + *{margin-top:28px}
+.sec-head{display:grid;gap:12px}
+
+/* page enter */
+[data-page]:not([hidden]) .enter{animation:rise .7s var(--ease) both}
+[data-page]:not([hidden]) .enter.d1{animation-delay:.06s}
+[data-page]:not([hidden]) .enter.d2{animation-delay:.12s}
+[data-page]:not([hidden]) .enter.d3{animation-delay:.18s}
+@keyframes rise{from{transform:translateY(14px);opacity:.01}to{transform:none;opacity:1}}
+
+/* figures & frames */
+figure{margin:0;display:grid;gap:10px;min-width:0}
+.frame{position:relative;overflow:hidden;border-radius:var(--r);background:var(--sunk);border:1px solid var(--line);border-top-color:var(--line-top);box-shadow:0 12px 32px -16px rgba(0,0,0,.6)}
+.frame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.frame:hover img{transform:scale(1.025)}
+.frame.r43{aspect-ratio:4/3}.frame.r169{aspect-ratio:16/9}.frame.r34{aspect-ratio:3/4}.frame.auto img{height:auto;object-fit:contain}
+.frame.white{background:#fff}
+figcaption{font-size:.86rem;line-height:1.55;color:var(--muted)}
+figcaption b{color:var(--ink);font-weight:600;margin-right:4px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.placeholder{display:grid;place-items:center;text-align:center;color:var(--faint);font-size:.85rem;padding:16px;background:repeating-linear-gradient(135deg,var(--sunk) 0 10px,var(--surface) 10px 20px)}
+.placeholder span{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+
+/* about */
+.portrait{width:112px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:800 2.1rem var(--f-display);color:var(--ink);background:linear-gradient(135deg,#1D4ED8,#0F766E);border:1px solid var(--line-top);box-shadow:0 0 0 6px rgba(110,155,255,.08),0 20px 50px -20px rgba(29,78,216,.8);overflow:hidden;max-width:100%}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-block:28px;border-top:1px solid var(--line)}
+.build:first-of-type{border-top:0;padding-top:0}
+.build .tag{font-size:.82rem;color:var(--faint);font-weight:500}
+.build h3 a{color:var(--ink);text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;transition:background-size .35s var(--ease)}
+.build h3 a:hover{background-size:100% 2px}
+.skills{display:grid;gap:0}
+.skill{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding-block:18px;border-top:1px solid var(--line)}
+.skill:first-child{border-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 .84rem var(--f-body);padding:5px 11px;border-radius:99px;background:var(--accent-soft);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:99px;font:600 .92rem var(--f-body);text-decoration:none;border:1px solid var(--line);border-top-color:var(--line-top);color:var(--ink);background:var(--surface);transition:transform .16s var(--ease),border-color .2s var(--ease)}
+.btn:hover{border-color:var(--faint)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,#2563EB,#0F766E);color:#F1F5F9;border-color:transparent;box-shadow:0 8px 24px -10px rgba(37,99,235,.7)}
+.todo{background:var(--mid);color:var(--cell-ink);border-radius:6px;padding:1px 8px;font-size:.85em;font-weight:500}
+
+/* project */
+.figures-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--line)}
+.figures-row div{padding:20px 16px 20px 0;display:grid;gap:4px}
+.figures-row div + div{padding-left:16px;border-left:1px solid var(--line)}
+.figures-row b{font:800 1.6rem/1.1 var(--f-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.figures-row span{font-size:.84rem;color:var(--muted);line-height:1.45}
+.need{padding:16px 20px;border-left:3px solid var(--accent2);border-radius:0 var(--r) var(--r) 0;background:rgba(45,212,191,.06);font-size:1.05rem;color:var(--ink)}
+.persp{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pcard{border:1px solid var(--line);border-top-color:var(--line-top);border-radius:var(--r);padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--surface);box-shadow:0 16px 40px -24px rgba(0,0,0,.7);display:grid;gap:12px;align-content:start}
+.pcard ul{margin:0;padding-left:1.1em;display:grid;gap:10px;color:var(--muted);font-size:.95rem}
+.pcard li b{color:var(--ink);font-weight:600}
+.pcard .who{font-size:.8rem;font-weight:600;color:var(--accent)}
+.pcard + .pcard .who{color:var(--accent2)}
+.proto{display:grid;gap:20px}
+.proto-head{display:flex;align-items:baseline;gap:14px}
+.proto-head .n{font:800 .95rem var(--f-display);color:var(--accent);flex:none}
+.wwc{display:grid;gap:0;border-top:1px solid var(--line)}
+.wwc div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding-block:12px;border-bottom:1px solid var(--line);font-size:.96rem}
+.wwc .k{font-size:.82rem;font-weight:600;color:var(--faint);padding-top:2px}
+.wwc .chg .k{color:var(--accent2)}
+.wwc .chg p{color:var(--ink)}
+.result{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font:700 1.2rem var(--f-display);font-variant-numeric:tabular-nums}
+.result .to{color:var(--accent2)}
+.result{color:var(--ink)}
+.result .arrow{color:var(--faint);font-weight:500}
+
+/* WDM */
+.wdm{border:1px solid var(--line);border-top-color:var(--line-top);border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--surface);box-shadow:0 16px 40px -24px rgba(0,0,0,.7);padding:24px;display:grid;gap:18px;min-width:0}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--sunk);border-radius:99px;justify-self:start;max-width:100%}
+.seg button{font:500 .86rem var(--f-body);padding:8px 14px;border-radius:99px;border:0;background:transparent;color:var(--muted);cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease),transform .16s var(--ease)}
+.seg button:active{transform:scale(.97)}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(110,155,255,.35)}
+.weights{font-size:.8rem;color:var(--faint)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:24px minmax(0,230px) minmax(0,1fr) 44px;gap:12px;align-items:center;font-size:.92rem}
+.bar .rk{color:var(--faint);font-variant-numeric:tabular-nums;font-size:.85rem}
+.bar .track{height:8px;background:var(--sunk);border-radius:99px;overflow:hidden}
+.bar .fill{display:block;height:100%;background:#475569;border-radius:99px;transform-origin:left;transition:width .6s var(--ease)}
+.bar.sel .fill{background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 12px rgba(45,212,191,.45)}
+.bar.sel .nm{font-weight:600}
+.bar .sc{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:.92rem;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block:1px solid var(--line)}
+.facts div{padding:18px 16px 18px 0;display:grid;gap:4px;align-content:start}
+.facts div + div{padding-left:16px;border-left:1px solid var(--line)}
+.facts b{font:800 1.35rem/1.15 var(--f-display);font-variant-numeric:tabular-nums;color:var(--ink)}
+.facts span{font-size:.86rem;color:var(--muted);line-height:1.45}
+
+/* risk */
+.scroll-x{overflow-x:auto;min-width:0;-webkit-overflow-scrolling:touch}
+table.risk{border-collapse:separate;border-spacing:3px;width:100%;min-width:620px;font-size:.8rem}
+table.risk th{font-weight:600;font-size:.74rem;color:var(--faint);padding:6px;text-align:left}
+table.risk td{padding:8px;border-radius:6px;vertical-align:top;color:var(--cell-ink);line-height:1.35}
+.lo{background:var(--ok)}.me{background:var(--mid)}.hi{background:var(--high)}.ex{background:var(--ext)}
+
+/* reflection */
+.video{aspect-ratio:16/9;max-width:100%;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.video iframe{width:100%;height:100%;border:0;display:block}
+.rlist{display:grid;gap:0}
+.ritem{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding-block:22px;border-top:1px solid var(--line)}
+.ritem .q{font:700 1rem var(--f-display)}
+.ritem .q small{display:block;font:500 .8rem var(--f-body);color:var(--faint);margin-top:2px}
+.ritem ul{margin:0;padding-left:1.1em;color:var(--muted);display:grid;gap:4px;font-size:.95rem}
+footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px solid var(--line)}
+
+@media (max-width:760px){
+  .persp,.grid2,.build{grid-template-columns:1fr}
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .figures-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .figures-row div:nth-child(3){padding-left:0;border-left:0}
+  .figures-row div:nth-child(n+3){border-top:1px solid var(--line)}
+  .facts{grid-template-columns:1fr}
+  .facts div + div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .skill,.wwc div,.ritem{grid-template-columns:1fr;gap:6px}
+  .hero .col{padding-block:64px 52px}
+}
+@media (max-width:480px){
+  .grid3{grid-template-columns:1fr}
+  .bar{grid-template-columns:22px minmax(0,1fr) 42px}
+  .bar .track{grid-column:2/4;grid-row:2}
+  .tabs a{padding:8px 8px;font-size:.86rem}
+  .tabs a::after{left:8px;right:8px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head><body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wide">
+    <a class="brand" href="#about"><i aria-hidden="true"></i>Andres Gidluck</a>
+    <div class="tabs">
+      <a href="#about" data-link="about">About</a>
+      <a href="#project" data-link="project">Campus Mobility Project</a>
+      <a href="#reflection" data-link="reflection">Reflection</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= ABOUT ================= -->
+<main id="about" data-page>
+  <header class="hero">
+    <canvas aria-hidden="true"></canvas>
+    <div class="col">
+      <!-- To add a photo: replace "AG" with <img src="img/headshot.jpg" alt="Andres Gidluck"> -->
+      <div class="portrait enter" aria-hidden="true">AG</div>
+      <p class="kicker enter d1">First-year engineering · UBC Okanagan</p>
+      <h1 class="enter d1">I spot friction in everyday life and build practical fixes for it.</h1>
+      <p class="lede enter d2">Hi, I'm Andres. Scattered Canvas deadlines, short-form feeds eating my focus, an icy hillside between residence and class: my instinct is the same each time. Find what isn't working, understand the constraints, and build something that fixes it.</p>
+      <div class="byline enter d3"><span class="pill">Civil &amp; infrastructure interest</span><span class="pill">Builder</span><span class="pill">Kelowna, BC</span></div>
+    </div>
+  </header>
+
+  <section class="sec col">
+    <div class="sec-head">
+      <p class="kicker">Why engineering</p>
+      <h2>From solo builds to systems for whole communities</h2>
+    </div>
+    <div class="stack">
+      <p>Before starting my engineering degree, I built practical digital tools whenever I ran into a gap in my own daily workflow. Those projects taught me how to take an idea from a rough problem statement to a working product people actually use.</p>
+      <p>I chose engineering, with a strong interest in civil engineering and real-world infrastructure, because I wanted the technical depth, physical intuition and analytical rigour to take on problems software alone can't solve. Working within building codes, material limits, terrain, safety margins and the needs of many stakeholders is how I'm scaling up from solo builds to reliable systems for entire communities.</p>
+    </div>
+  </section>
+
+  <section class="sec wide">
+    <div class="sec-head" style="max-width:var(--prose)">
+      <p class="kicker">Selected personal builds</p>
+      <h2>Tools I built to fix my own problems</h2>
+    </div>
+    <div>
+      <article class="build">
+        <div class="frame r169 placeholder"><span>Triaj screenshot</span></div>
+        <div class="stack" style="gap:8px">
+          <p class="tag">Semester &amp; focus planner</p>
+          <h3><a href="https://github.com/skrunkleVEVO/triaj" target="_blank" rel="noopener">Triaj ↗</a></h3>
+          <p class="muted">Pulls deadlines straight from Canvas through a companion browser extension, schedules study blocks around classes and personal work speed, and includes a synced focus timer and site blocker.</p>
+        </div>
+      </article>
+      <article class="build">
+        <div class="frame r169 placeholder"><span>AuraFlow screenshot</span></div>
+        <div class="stack" style="gap:8px">
+          <p class="tag">Android focus utility</p>
+          <h3><a href="https://github.com/skrunkleVEVO/AuraFLow" target="_blank" rel="noopener">AuraFlow ↗</a></h3>
+          <p class="muted">Blocks Instagram Reels and Explore, TikTok For You and YouTube Shorts on a weekly schedule using an Android Accessibility Service, while keeping DMs, search and profiles open.</p>
+        </div>
+      </article>
+      <article class="build">
+        <div class="frame r169 placeholder"><span>SomeFolio screenshot</span></div>
+        <div class="stack" style="gap:8px">
+          <p class="tag">Offline-first media tracker (PWA)</p>
+          <h3><a href="https://github.com/skrunkleVEVO/SomeFolio" target="_blank" rel="noopener">SomeFolio ↗</a></h3>
+          <p class="muted">Tracks anime, manga, games, books and shows in one fast, private place. Combines metadata from several public APIs, groups multi-part franchises, and tracks release dates offline.</p>
+        </div>
+      </article>
+      <article class="build">
+        <div class="frame r169 placeholder"><span>PixelRoom screenshot</span></div>
+        <div class="stack" style="gap:8px">
+          <p class="tag">In-browser photo editor &amp; compressor</p>
+          <h3><a href="https://github.com/skrunkleVEVO/pixelroom" target="_blank" rel="noopener">PixelRoom ↗</a></h3>
+          <p class="muted">Fast social framing, collages and compression to a target file size, all in the browser. Photos stay local, with no uploads and no metadata leaks.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec col">
+    <div class="sec-head">
+      <p class="kicker">Skills</p>
+      <h2>What I bring to a team</h2>
+    </div>
+    <div class="skills">
+      <div class="skill"><h3>Engineering &amp; analysis</h3><div class="chips"><span class="chip">Design specifications</span><span class="chip">Evaluation criteria</span><span class="chip">Weighted decision matrices</span><span class="chip">Trade-off analysis</span><span class="chip">Prototyping</span><span class="chip">Risk assessment</span><span class="chip">Critical-path planning</span></div></div>
+      <div class="skill"><h3>Communication</h3><div class="chips"><span class="chip">Rapid prototyping</span><span class="chip">UI/UX &amp; layout</span><span class="chip">Video editing</span><span class="chip">Data visualisation</span></div></div>
+      <div class="skill"><h3>Teamwork</h3><p class="muted">Practical and adaptable. I connect big-picture ideas with realistic execution, and I turn dense technical data into something engineers and non-engineers can both follow.</p></div>
+    </div>
+  </section>
+
+  <section class="sec col">
+    <div class="sec-head">
+      <p class="kicker">Beyond the classroom</p>
+      <h2>Outside class</h2>
+      <p class="muted">I spend time exploring the outdoors around Kelowna, hiking and climbing, and I pay attention to how everyday physical and digital spaces are designed.</p>
+    </div>
+    <div class="stack" style="gap:14px">
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="btn primary" href="https://github.com/skrunkleVEVO" target="_blank" rel="noopener">GitHub · skrunkleVEVO ↗</a>
+        <span class="btn"><span class="todo">Add email or LinkedIn</span></span>
+      </div>
+      <p class="muted">Curious about the campus mobility project? <a href="#project">Read the project entry →</a></p>
+    </div>
+  </section>
+</main>
+
+<!-- ================= PROJECT ================= -->
+<main id="project" data-page hidden>
+  <header class="hero">
+    <canvas aria-hidden="true"></canvas>
+    <div class="col">
+      <p class="kicker enter">APSC 169 · Design Challenge B3 · Sustainable mobility</p>
+      <h1 class="enter d1">Accessible, weather-resilient campus mobility at UBCO</h1>
+      <p class="lede enter d2">A safe, code-compliant switchback pathway connecting UBC Okanagan's lower academic campus to the upper residences, across the steep McKinley Escarpment.</p>
+      <div class="byline enter d3"><span class="pill">Team of 5</span><span class="pill">Fall 2026</span><span class="pill">My role: specs, decision matrix, risk, implementation</span></div>
+    </div>
+  </header>
+
+  <div class="wide" style="padding-top:40px">
+    <div class="figures-row">
+      <div><b>24 → 1</b><span>concepts generated, narrowed to one design</span></div>
+      <div><b>6.65%</b><span>ramp grade, within the 8.33% code limit</span></div>
+      <div><b>+41.7%</b><span>shoe grip on grooved concrete in testing</span></div>
+      <div><b>82 days</b><span>summer build, April to mid-August</span></div>
+    </div>
+  </div>
+
+  <!-- 1 Overview -->
+  <section class="sec col">
+    <div class="sec-head">
+      <p class="kicker">The problem</p>
+      <h2>A campus split by a hillside</h2>
+    </div>
+    <div class="stack">
+      <p>UBCO is built on slopes of up to 30%. Getting between lower campus (classes, dining, transit, parking) and the upper residences means one of three bad options: a steep staircase of about 160 m with 30 cm steps, building elevators that lock after hours, or a 600 m detour up Discovery Avenue, which averages an 8.8% grade and ices over in Kelowna's freeze–thaw winters.</p>
+      <p class="need">UBCO students and faculty need safe, accessible and weather-resilient pedestrian routes between lower campus and the upper residences, because of mobility constraints and hazardous weather on the routes that exist today.</p>
+      <p><b>Our goal</b> was a connection that works for everyone, all year, fits the terrain and budget, and doesn't depend on energy-hungry machinery or a long detour. <b>My part:</b> I led the design specifications, the weighted decision matrix, the risk assessment and the implementation plan, and co-led research on the heated-sidewalk concept.</p>
+    </div>
+  </section>
+  <div class="wide">
+    <div class="grid3">
+      <figure><div class="frame r43"><img src="img/slope-profile.jpg" alt="Google Earth elevation profile of Discovery Avenue" loading="eager"></div><figcaption><b>Fig 1.</b>Google Earth elevation profile of Discovery Avenue: an 8.8% average grade, steeper than accessibility guidelines allow.</figcaption></figure>
+      <figure><div class="frame r43"><img src="img/discovery-ave.jpg" alt="Discovery Avenue sidewalk climbing uphill"></div><figcaption><b>Fig 2.</b>Discovery Avenue today: a long, steady climb with nowhere level to rest.</figcaption></figure>
+      <figure><div class="frame r43"><img src="img/pooling.jpg" alt="International Mews walkway near a drain"></div><figcaption><b>Fig 3.</b>Water pooling near a drain on International Mews. Overnight, this becomes black ice.</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- 2 Perspectives -->
+  <section class="sec wide">
+    <div class="sec-head" style="max-width:var(--prose);margin-inline:auto;width:100%">
+      <p class="kicker">Two perspectives</p>
+      <h2>What the final design means, depending on who you are</h2>
+    </div>
+    <div class="persp">
+      <div class="pcard">
+        <p class="who">For everyday campus users</p>
+        <h3>A walk you can take any time, in any weather</h3>
+        <ul>
+          <li><b>No stairs, no locked doors.</b> An outdoor ramp open 24/7, with gentle slopes and a flat resting spot with a bench every 9 m.</li>
+          <li><b>Built for Kelowna winters.</b> Grooved concrete grips shoes in rain and slush, and drains catch water before it freezes.</li>
+          <li><b>Worth the extra steps.</b> The switchbacks add only 5 m to a 30 m climb. 64% of students we surveyed preferred a gentler route even if it took 1–2 minutes longer.</li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <p class="who">For engineers &amp; campus planners</p>
+        <h3>Code-compliant, passive, low cost</h3>
+        <ul>
+          <li><b>Geometry.</b> 6.65% (3.8°) grade vs. the 8.33% (1:12) BCBC ramp maximum; 1.8 m clear width vs. the 1.5 m two-way wheelchair minimum; 1.5 × 1.5 m landings every 9 m.</li>
+          <li><b>Traction.</b> Diagonal grooving raised static COF from 0.532 (28°) to 0.754 (37°), +41.7%, without high-wear coatings.</li>
+          <li><b>Cost &amp; energy.</b> About $65,750 for a 35 m segment with zero continuous power draw, compared with $250k–$537k and ~662 kW peak load for hydronic heating.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Decision -->
+  <section class="sec col">
+    <div class="sec-head">
+      <p class="kicker">Design evolution · 24 ideas to one</p>
+      <h2>Choosing with numbers, not gut feel</h2>
+    </div>
+    <p>We set five design requirements: accessibility and slope compliance, weather reliability, peak capacity, safety and code compliance, and footprint. We studied precedents from CUHK's hillside transit network to heated sidewalks in Montreal and Reykjavik, then used C-Sketch and SCAMPER to generate 24 concepts. Screening cut those to seven, and I built the weighted decision matrix that ranked them.</p>
+  </section>
+  <div class="wide">
+    <div class="grid2">
+      <figure><div class="frame r43"><img src="img/sketch-1.jpg" alt="Hand-drawn C-Sketch concept page"></div><figcaption><b>Fig 4.</b>A C-Sketch round: each teammate sketched a concept, then passed it on for the next person to build on.</figcaption></figure>
+      <figure><div class="frame r43"><img src="img/sketch-2.jpg" alt="Hand-drawn concept sketch of a hillside route"></div><figcaption><b>Fig 5.</b>Later sketches explored ramps, lifts and rail along the hillside before screening.</figcaption></figure>
+    </div>
+  </div>
+  <section class="sec col" style="border-bottom:0;padding-bottom:0">
+    <div class="wdm" id="wdm">
+      <div class="stack" style="gap:4px">
+        <h3>Weighted decision matrix</h3>
+        <p class="note">Each concept was scored 1–10 on six criteria. Switch the weighting to see how the ranking changes.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Weighting scenario">
+        <button type="button" id="sc-base" data-s="base" aria-pressed="true">Original</button>
+        <button type="button" id="sc-safe" data-s="safe" aria-pressed="false">Safety first</button>
+        <button type="button" id="sc-feas" data-s="feas" aria-pressed="false">Feasibility first</button>
+      </div>
+      <div class="bars" id="wdm-bars"></div>
+      <p class="weights" id="wdm-weights"></p>
+      <p class="note" id="wdm-note"></p>
+    </div>
+  </section>
+  <section class="sec col">
+    <div class="sec-head">
+      <h3>Why the top scorer lost</h3>
+    </div>
+    <p>Heated sidewalks ranked first on the original weights. When I co-researched them for Discovery Avenue, the cost and energy numbers didn't hold up. Improved pathways solve the same ice problem passively, with drainage and grooved surfaces, and they stay competitive under every weighting. That's the design we developed.</p>
+    <div class="facts">
+      <div><b>$250k–$537k</b><span>to install heating on ~1,660–1,830 m² of Discovery Ave</span></div>
+      <div><b>~662 kW</b><span>peak heating load, about 99 MWh a year</span></div>
+      <div><b>40+ s</b><span>peak queue for the elevator-and-bridge runner-up</span></div>
+    </div>
+    <figure><div class="frame r169 white"><img src="img/elevator-bridge.jpg" alt="Tinkercad model of an elevator tower with a pedestrian bridge" style="object-fit:contain"></div><figcaption><b>Fig 6.</b>Runner-up concept: an elevator with a 70 m pedestrian bridge, modelled in Tinkercad. Best accessibility score (9.5/10), but expensive to build and inspect.</figcaption></figure>
+  </section>
+
+  <!-- 4 Prototypes -->
+  <section class="sec col">
+    <div class="sec-head">
+      <p class="kicker">Iterative prototyping</p>
+      <h2>Three prototypes, riskiest failure first</h2>
+      <p class="muted">We didn't jump straight to a 3D render. We tested the failure that would sink the design first (water turning to ice), then traction, then put everything together on real terrain.</p>
+    </div>
+
+    <div class="proto">
+      <div class="proto-head"><span class="n">01</span><h3>Physical drainage model</h3></div>
+      <div class="wwc">
+        <div><span class="k">Why first</span><p>Runoff that freezes overnight into black ice would defeat any grip treatment.</p></div>
+        <div><span class="k">What we tested</span><p>A 1:3.8 scale catch basin and grate (165 × 165 mm, 29 mm slots) based on City of Kelowna drawing SS-S11B, at 10, 20 and 35 mL/s.</p></div>
+        <div class="chg"><span class="k">What changed</span><p>The slots captured runoff cleanly, but the basin leaked at the front and water hit the outlet pipe hard. We added sealed joints, an outlet baffle and a debris screen.</p></div>
+      </div>
+    </div>
+  </section>
+  <div class="wide">
+    <div class="grid3">
+      <figure><div class="frame r43"><img src="img/p1-grate.jpg" alt="Cardboard scale model of a three-slot drain grate"></div><figcaption><b>Fig 7.</b>Scale grate with 29 mm slots, modelled on Kelowna standard SS-S11B.</figcaption></figure>
+      <figure><div class="frame r43"><img src="img/p1-basin.jpg" alt="Catch basin prototype with outlet pipe"></div><figcaption><b>Fig 8.</b>Sump basin during flow testing at 10–35 mL/s.</figcaption></figure>
+      <figure><div class="frame r43"><img src="img/p1-outlet.jpg" alt="Open catch basin showing the lateral outlet pipe"></div><figcaption><b>Fig 9.</b>Water hitting the outlet pipe directly led us to add a baffle and seal the joints.</figcaption></figure>
+    </div>
+  </div>
+
+  <section class="sec col" style="border-bottom:0">
+    <div class="proto">
+      <div class="proto-head"><span class="n">02</span><h3>Surface grip and water channelling</h3></div>
+      <div class="wwc">
+        <div><span class="k">Why second</span><p>Check that grooving alone grips better than smooth concrete, without fragile stick-on coatings.</p></div>
+        <div><span class="k">What we tested</span><p>The angle at which a shoe slips on a smooth ramp vs. a diagonally grooved ramp (5 × 25 in), three trials each, then a water-flow test.</p></div>
+        <div class="chg"><span class="k">What changed</span><p>Grip rose sharply and water ran along the grooves instead of across the walking surface. Packed snow can still fill grooves, so the design includes routine winter clearing.</p></div>
+      </div>
+      <div class="result"><span>28° · COF 0.532</span><span class="arrow">→</span><span class="to">37° · COF 0.754</span><span class="chip" style="font-family:var(--f-body)">+41.7% static friction</span></div>
+    </div>
+  </section>
+  <div class="wide">
+    <div class="grid3">
+      <figure><div class="frame r34"><img src="img/p2-surfaces.jpg" alt="Smooth and grooved cardboard ramp surfaces side by side"></div><figcaption><b>Fig 10.</b>Smooth control (left) vs. the grooved, textured surface (right).</figcaption></figure>
+      <figure><div class="frame r34"><img src="img/p2-control.jpg" alt="Shoe resting on a smooth inclined ramp"></div><figcaption><b>Fig 11.</b>The ramp is raised slowly until the shoe slides. On smooth cardboard that happened at 28°.</figcaption></figure>
+      <figure><div class="frame r34"><img src="img/p2-grooved-test.jpg" alt="Shoe on the grooved ramp at a steeper angle"></div><figcaption><b>Fig 12.</b>On the grooved surface the shoe held until 37°. COF = tan(slip angle).</figcaption></figure>
+    </div>
+  </div>
+
+  <section class="sec col" style="border-bottom:0">
+    <div class="proto">
+      <div class="proto-head"><span class="n">03</span><h3>Full 3D pathway model in SketchUp</h3></div>
+      <div class="wwc">
+        <div><span class="k">Why third</span><p>Combine drainage, grooved surfacing and BC Building Code geometry on a real hillside near Nechako Residence.</p></div>
+        <div><span class="k">What we modelled</span><p>Switchbacks, 1.8 m width, landings every 9 m, dual-height handrails (865–965 mm), 1070 mm guardrails, LED lighting, tactile indicators and trench drains at transitions.</p></div>
+        <div class="chg"><span class="k">Trade-off</span><p>Our 5% target needed extra switchbacks and heavy excavation. 6.65% stays within the 8.33% code limit and adds only 5 m (30 → 35 m, +16.7%).</p></div>
+      </div>
+    </div>
+  </section>
+  <div class="wide stack" style="gap:20px">
+    <figure><div class="frame r169"><img src="img/p3-overall.jpg" alt="SketchUp model of switchback ramps on a green hillside"></div><figcaption><b>Fig 13.</b>The full 35 m switchback layout at a 6.65% grade, with lighting, guardrails and a level landing at the base.</figcaption></figure>
+    <div class="grid3">
+      <figure><div class="frame r43"><img src="img/p3-switchback-a.jpg" alt="Top-down view of the zig-zag switchback ramps"></div><figcaption><b>Fig 14.</b>Plan view: switchbacks trade a little distance for a gentle grade.</figcaption></figure>
+      <figure><div class="frame r43"><img src="img/p3-drain-a.jpg" alt="Trench drain grate across the path at a slope transition"></div><figcaption><b>Fig 15.</b>A flush trench drain at a ramp transition, carried over from prototype 1.</figcaption></figure>
+      <figure><div class="frame r43"><img src="img/p3-texture.jpg" alt="Ramp surface with diagonal grooved texture between walls"></div><figcaption><b>Fig 16.</b>The grooved anti-slip surface from prototype 2.</figcaption></figure>
+      <figure><div class="frame r43"><img src="img/p3-handrail.jpg" alt="Dual-height handrails along a ramp wall"></div><figcaption><b>Fig 17.</b>Dual-height handrails (865–965 mm) for adults, children and wheelchair users.</figcaption></figure>
+      <figure><div class="frame r43"><img src="img/p3-lighting.jpg" alt="LED lamp posts along the ramp"></div><figcaption><b>Fig 18.</b>LED lighting, since the route is open 24/7.</figcaption></figure>
+      <figure><div class="frame r43"><img src="img/p3-rest.jpg" alt="Level landing with a bench and lamp post"></div><figcaption><b>Fig 19.</b>A 1.5 × 1.5 m level landing with a bench, every 9 m of ramp.</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- 5 Risk & implementation -->
+  <section class="sec col" style="margin-top:32px;border-top:1px solid var(--line)">
+    <div class="sec-head">
+      <p class="kicker">Risk &amp; implementation · my lead areas</p>
+      <h2>Making sure it can actually be built</h2>
+      <p class="muted">A design only matters if it can be built safely, on time and on budget. I led the risk assessment and co-led the implementation plan.</p>
+    </div>
+    <div class="facts">
+      <div><b>18 risks</b><span>rated by likelihood and severity</span></div>
+      <div><b>82 working days</b><span>on the critical path, done by mid-August</span></div>
+      <div><b>28 days float</b><span>on procurement, so supplier delays can't push back opening</span></div>
+    </div>
+  </section>
+  <div class="wide stack" style="gap:32px">
+    <figure>
+      <div class="scroll-x">
+        <table class="risk">
+          <thead><tr><th>Likelihood ↓ / Severity →</th><th>Negligible</th><th>Minor</th><th>Moderate</th><th>Significant</th><th>Severe</th></tr></thead>
+          <tbody>
+            <tr><th>Very likely</th><td class="me"></td><td class="hi">24/7 walkway upkeep<br>High winds &amp; debris</td><td class="ex"></td><td class="ex"></td><td class="ex"></td></tr>
+            <tr><th>Likely</th><td class="lo">Unrepaired lighting</td><td class="me">Inadequate anti-slip<br>Water pooling<br>Unrepaired paths</td><td class="hi">Slip / trip hazards</td><td class="ex"></td><td class="ex"></td></tr>
+            <tr><th>Possible</th><td class="lo"></td><td class="me">High costs</td><td class="me">Budget overruns<br>Lack of PPE<br>Construction delays</td><td class="hi">Fast-tracking construction</td><td class="ex"></td></tr>
+            <tr><th>Unlikely</th><td class="lo"></td><td class="lo"></td><td class="me">Vandalism<br>Supply shortages<br>Recycled materials</td><td class="me">Approval delays<br>Extreme snowfall</td><td class="hi">Overload / structural collapse</td></tr>
+            <tr><th>Very unlikely</th><td class="lo"></td><td class="lo"></td><td class="lo"></td><td class="me">Soil erosion / washouts</td><td class="me"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption><b>Fig 20.</b>Risk matrix for the improved pathways, rebuilt from Report 4. Orange and red cells got targeted mitigation: prefabricated drains and railings, a protected 7-day concrete cure, and engineer-stamped retaining walls with 1.2 m frost-depth footings.</figcaption>
+    </figure>
+    <figure><div class="scroll-x"><div class="frame auto white" style="min-width:720px"><img src="img/gantt.jpg" alt="Gantt chart of 17 tasks across five phases over 17 weeks"></div></div><figcaption><b>Fig 21.</b>Implementation Gantt chart. Red bars are the critical path, with zero float. The grey bar is procurement (Task 1.4), which has 28 days of float.</figcaption></figure>
+    <figure><div class="frame auto white"><img src="img/causal-loop.jpg" alt="Causal loop diagram linking drainage, traction, safety and pedestrian use"></div><figcaption><b>Fig 22.</b>Causal loop diagram of 18 campus mobility variables. Better drainage, traction and lighting mean fewer slips and more people using the route, which justifies maintaining it, balanced by crowding and wear.</figcaption></figure>
+  </div>
+
+  <section class="sec col" style="margin-top:32px;border-top:1px solid var(--line)">
+    <div class="sec-head">
+      <p class="kicker">Outcome</p>
+      <h2>A passive, buildable answer to a steep, icy campus</h2>
+    </div>
+    <p>Our final design replaces stairs and long detours with a code-compliant switchback pathway that works around the clock, uses no heating energy, and can be built in one summer. Each feature traces back to a test: the drains from prototype 1, the grooved concrete from prototype 2, and the geometry from prototype 3.</p>
+    <p class="muted">Next steps would be full-scale slip testing on real concrete, a winter field trial of the drains, and a geotechnical survey of the escarpment.</p>
+    <p class="muted" style="font-size:.88rem">Team: Alex Li, Andres Gidluck, Owen Koo, Adriel Kwok, Elliott Seale · APSC 169, UBC Okanagan, 2026W1.</p>
+  </section>
+</main>
+
+<!-- ================= REFLECTION ================= -->
+<main id="reflection" data-page hidden>
+  <header class="hero">
+    <canvas aria-hidden="true"></canvas>
+    <div class="col">
+      <p class="kicker enter">Personal reflection</p>
+      <h1 class="enter d1">What I learned from designing for a hillside</h1>
+      <p class="lede enter d2">A video reflection on the APSC 169 design project: what I learned, why it matters, what I'll do next, and the knowledge gaps I had to close.</p>
+    </div>
+  </header>
+  <section class="sec wide">
+    <!-- To embed: replace the placeholder div with
+         <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Andres Gidluck reflection video" allowfullscreen></iframe>
+         and remove the "placeholder" class from .video -->
+    <figure>
+      <div class="video placeholder" id="video-slot"><span>Reflection video · embed the unlisted YouTube link here</span></div>
+      <figcaption><b>Video.</b>My reflection on the project, about five minutes.</figcaption>
+    </figure>
+  </section>
+  <section class="sec col">
+    <div class="sec-head">
+      <p class="kicker">Key takeaways</p>
+      <h2>Summary of the reflection</h2>
+      <p class="muted"><span class="todo">Replace these prompts with your own takeaways after recording</span></p>
+    </div>
+    <div class="rlist">
+      <div class="ritem"><p class="q">What?<small>What I learned</small></p><ul><li>Something you didn't know before the project</li><li>A moment that challenged your expectations, such as the top-scoring concept losing on cost and energy</li></ul></div>
+      <div class="ritem"><p class="q">So what?<small>Why it matters</small></p><ul><li>Why this matters to you as a future engineer</li><li>How it connects to the course or to your own builds</li></ul></div>
+      <div class="ritem"><p class="q">Now what?<small>What I'll do next</small></p><ul><li>What you'll do differently on the next project</li><li>One concrete step you'll take</li></ul></div>
+      <div class="ritem"><p class="q">Information gap<small>How I closed it</small></p><ul><li>One specific knowledge or skill gap you hit</li><li>The technical and non-technical sources you used, and what you'd read next</li></ul></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wide">Andres Gidluck · APSC 169 ePortfolio · UBC Okanagan 2026W1</div></footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---- topographic contour field (escarpment-inspired), one per hero ----
+  function contours(cv){
+    var ctx=cv.getContext("2d"),w=0,h=0,dpr=Math.min(window.devicePixelRatio||1,2),t=Math.random()*100,raf=0;
+    function size(){var r=cv.getBoundingClientRect();w=r.width;h=r.height;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+    function color(){return getComputedStyle(document.documentElement).getPropertyValue("--contour").trim()||"rgba(29,78,216,.15)"}
+    function draw(){
+      if(!w)size();
+      ctx.clearRect(0,0,w,h);ctx.strokeStyle=color();ctx.lineWidth=1;
+      var lines=16,step=w/80;
+      for(var i=0;i<lines;i++){
+        var base=h*(i/lines)*1.1-h*.05;
+        ctx.beginPath();
+        for(var x=0;x<=w+step;x+=step){
+          var u=x/w;
+          // a slope rising left->right, with drifting undulations
+          var y=base-u*h*.35+Math.sin(u*5+t*.35+i*.45)*14+Math.sin(u*11-t*.22+i)*6+Math.cos(u*2.3+t*.12)*18;
+          x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+      }
+    }
+    function loop(){t+=.006;draw();raf=requestAnimationFrame(loop)}
+    function start(){cancelAnimationFrame(raf);size();if(reduce){draw()}else{loop()}}
+    function stop(){cancelAnimationFrame(raf)}
+    window.addEventListener("resize",function(){if(!cv.closest("[hidden]")){size();draw()}});
+    return{start:start,stop:stop};
+  }
+  var fields={};
+  document.querySelectorAll("[data-page]").forEach(function(m){var c=m.querySelector(".hero canvas");if(c)fields[m.id]=contours(c)});
+
+  // ---- routing ----
+  var pages=["about","project","reflection"];
+  function show(){
+    var h=(location.hash||"").replace("#","");
+    if(pages.indexOf(h)<0)h="about";
+    pages.forEach(function(p){var el=document.getElementById(p);el.hidden=(p!==h);if(fields[p])(p===h?fields[p].start():fields[p].stop())});
+    document.querySelectorAll("[data-link]").forEach(function(a){
+      if(a.getAttribute("data-link")===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",show);show();
+
+  // ---- WDM ----
+  var crit=["Safety","Accessibility","Travel efficiency","Weather resilience","Feasibility","Sustainability"];
+  var sols=[
+    ["Heated, slip-resistant sidewalks",[9,8,5,9,6,7]],
+    ["Elevator + 70 m bridge",[9,9.5,7,8,4,6]],
+    ["Improved pedestrian pathways",[7,8,5,7,8,8]],
+    ["Autonomous electric shuttle",[7,8.5,5.5,7,7,8]],
+    ["Covered switchback ramps",[7.5,8,5,6,7,8]],
+    ["Covered escalator + elevator",[8,9.5,8,8,2,5]],
+    ["Powered carriage (inclined rail)",[7,7,8,7,5,7]]
+  ];
+  var W={
+    base:{w:[.25,.20,.10,.15,.20,.10],note:"On the original weights, heated sidewalks rank first, but the top three are within 0.3 points of each other."},
+    safe:{w:[.30,.25,.08,.12,.15,.10],note:"Putting safety and accessibility first moves the elevator and bridge to the top."},
+    feas:{w:[.20,.15,.10,.10,.30,.15],note:"Putting feasibility and sustainability first makes improved pathways the clear winner, and the elevator drops to fifth."}
+  };
+  var bars=document.getElementById("wdm-bars"),rowsEl={};
+  sols.forEach(function(s){
+    var d=document.createElement("div");d.className="bar"+(s[0].indexOf("Improved")===0?" sel":"");
+    d.innerHTML='<span class="rk"></span><span class="nm"></span><span class="track"><span class="fill"></span></span><span class="sc"></span>';
+    d.querySelector(".nm").textContent=s[0];rowsEl[s[0]]=d;bars.appendChild(d);
+  });
+  function render(k){
+    var w=W[k].w;
+    var rows=sols.map(function(s){var t=0;for(var i=0;i<6;i++)t+=s[1][i]*w[i];return{n:s[0],v:Math.round(t*1000)/1000}});
+    rows.sort(function(a,b){return b.v-a.v});
+    rows.forEach(function(r,i){
+      var d=rowsEl[r.n];bars.appendChild(d);
+      d.querySelector(".rk").textContent=(i+1);
+      d.querySelector(".sc").textContent=r.v.toFixed(2);
+      d.querySelector(".fill").style.width=(Math.max(0,(r.v-5)/(8.5-5))*100).toFixed(1)+"%";
+    });
+    document.getElementById("wdm-weights").textContent=crit.map(function(c,i){return c+" "+Math.round(w[i]*100)+"%"}).join(" · ")+". Bars start at 5.0.";
+    document.getElementById("wdm-note").textContent=W[k].note;
+    document.querySelectorAll("#wdm .seg button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-s")===k?"true":"false")});
+  }
+  document.querySelectorAll("#wdm .seg button").forEach(function(b){b.addEventListener("click",function(){render(b.getAttribute("data-s"))})});
+  render("base");
+})();
+</script>
+</body></html>
