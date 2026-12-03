@@ -23,11 +23,11 @@ body{background:radial-gradient(60vw 50vh at 85% 0%,rgba(29,78,216,.22),transpar
 .bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .bgfx::before{content:"";position:absolute;inset:0;
   background-image:
-    radial-gradient(circle at 1.5px 1.5px,rgba(148,163,184,.30) 1.4px,transparent 2px);
+    radial-gradient(circle at 1.5px 1.5px,rgba(148,163,184,.2) 1.3px,transparent 2px);
   background-size:48px 48px;
   -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 60%,rgba(0,0,0,.35) 100%);mask-image:linear-gradient(180deg,#000 0%,#000 60%,rgba(0,0,0,.35) 100%)}
 .bgfx b{position:absolute;width:5px;height:5px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:#99F6E4;box-shadow:0 0 6px 1px rgba(45,212,191,.7);opacity:0;animation:twinkle var(--t,6s) ease-in-out var(--d,0s) infinite}
-@keyframes twinkle{0%,100%{opacity:0}45%,55%{opacity:.85}}
+@keyframes twinkle{0%,100%{opacity:0}45%,55%{opacity:.7}}
 .aurora{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
 .aurora i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);mix-blend-mode:screen;opacity:.4;animation:glow 15s ease-in-out infinite alternate}
 .aurora i:nth-child(1){background:radial-gradient(closest-side,#F59E0B,transparent);right:-22vmax;top:-26vmax}
@@ -38,8 +38,9 @@ strong,b{color:var(--ink)}
 p{color:var(--muted)}
 h1,h2,h3{font-family:var(--f-display);color:var(--ink);text-wrap:balance;margin:0;letter-spacing:-.02em}
 h1{font-size:clamp(2.3rem,5.4vw,4.6rem);line-height:1.04;font-weight:800;max-width:18ch}
-h2{font-size:clamp(1.55rem,3vw,2rem);line-height:1.2;font-weight:700}
-h3{font-size:1.12rem;line-height:1.35;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.65rem,3.2vw,2.4rem);line-height:1.15;font-weight:700}
+h3{font-size:1.2rem;line-height:1.35;font-weight:700;letter-spacing:-.01em}
+@media (min-width:1100px){body{font-size:18px}}
 p{margin:0}
 a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
@@ -71,7 +72,28 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero canvas{display:none}
 .hero::after{content:none}
 .hero .col{position:relative;z-index:1;padding-block:88px 72px;display:grid;gap:22px}
-.lede{font-size:clamp(1.1rem,2vw,1.28rem);line-height:1.6;color:var(--muted);max-width:36em}
+.lede{font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.6;color:var(--muted);max-width:36em}
+/* hero: text on the left, a supporting panel on the right on wide screens */
+.hero-grid{display:grid;gap:22px}
+.hero-main{display:grid;gap:22px;align-content:center;min-width:0}
+.hero-side{min-width:0}
+.hero-grid h1{font-size:clamp(2.3rem,4.3vw,3.9rem);max-width:20ch}
+@media (min-width:1000px){
+  .hero-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:56px;align-items:center}
+}
+/* profile card: photo kept small; the card is about skills, work and contact */
+.profile{display:grid;gap:18px;padding:24px;border-radius:18px;border:1px solid var(--line);border-top-color:var(--line-top);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 45%),color-mix(in srgb,var(--surface) 88%,transparent);box-shadow:0 24px 60px -30px rgba(0,0,0,.8)}
+.profile-top{display:flex;align-items:center;gap:16px}
+.profile-top img{width:84px;height:105px;object-fit:cover;border-radius:12px;border:1px solid var(--line-top);flex:none}
+.profile-top b{display:block;font:700 1.15rem var(--f-display);color:var(--ink)}
+.profile-top span{font-size:.9rem;color:var(--muted)}
+.profile dl{margin:0;display:grid;gap:12px}
+.profile dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding-top:12px;border-top:1px solid var(--line)}
+.profile dt{font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);padding-top:3px}
+.profile dd{margin:0;font-size:.95rem;color:var(--ink);line-height:1.5}
+.profile .links{display:flex;flex-wrap:wrap;gap:8px}
+.profile .btn{padding:9px 14px;font-size:.88rem}
+.hero-shot .frame{aspect-ratio:4/3}
 .byline{display:flex;flex-wrap:wrap;gap:8px}
 .pill{display:inline-flex;align-items:center;font:500 .82rem var(--f-body);padding:5px 12px;border-radius:99px;border:1px solid var(--line);border-top-color:var(--line-top);background:color-mix(in srgb,var(--surface) 80%,transparent);color:var(--muted)}
 
@@ -82,6 +104,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sec:last-of-type{border-bottom:0}
 .sec > * + *{margin-top:28px}
 .sec-head{display:grid;gap:12px}
+/* split sections: heading on the left, body on the right, so wide screens don't leave half the page empty */
+.split-body{display:grid;gap:22px;min-width:0}
+@media (min-width:1000px){
+  .sec.split{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);column-gap:72px;align-items:start}
+  .sec.split > * + *{margin-top:0}
+  .sec.split > .sec-head{position:sticky;top:96px}
+  .sec.split .split-body > p,.sec.split .split-body > .stack{max-width:70ch}
+}
 
 /* one shared container: every heading, paragraph and figure starts on the same left edge */
 .sec.col > p,.sec.col > .stack,.sec.col > .need{max-width:72ch}
@@ -158,7 +188,7 @@ figcaption b{color:var(--ink);font-weight:600;margin-right:4px}
 .figures-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--line)}
 .figures-row div{padding:20px 16px 20px 0;display:grid;gap:4px}
 .figures-row div + div{padding-left:16px;border-left:1px solid var(--line)}
-.figures-row b{font:800 1.6rem/1.1 var(--f-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.figures-row b{font:800 clamp(1.6rem,2.6vw,2.2rem)/1.1 var(--f-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .figures-row span{font-size:.84rem;color:var(--muted);line-height:1.45}
 .need{padding:16px 20px;border-left:3px solid var(--accent2);border-radius:0 var(--r) var(--r) 0;background:rgba(45,212,191,.06);font-size:1.05rem;color:var(--ink)}
 .persp{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -270,22 +300,39 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
 <main id="about" data-page>
   <header class="hero">
     <canvas aria-hidden="true"></canvas>
-    <div class="col">
-      <!-- To add a photo: replace "AG" with <img src="img/headshot.jpg" alt="Andres Gidluck"> -->
-      <div class="portrait enter" aria-hidden="true">AG</div>
-      <p class="kicker enter d1">First-year engineering · UBC Okanagan</p>
-      <h1 class="enter d1">I spot friction in everyday life and build practical fixes for it.</h1>
-      <p class="lede enter d2">Hi, I'm Andres. Scattered Canvas deadlines, short-form feeds eating my focus, an icy hillside between residence and class: my instinct is the same each time. Find what isn't working, understand the constraints, and build something that fixes it.</p>
-      <div class="byline enter d3"><span class="pill">Civil &amp; infrastructure interest</span><span class="pill">Builder</span><span class="pill">Kelowna, BC</span></div>
+    <div class="col hero-grid">
+      <div class="hero-main">
+        <p class="kicker enter">First-year engineering · UBC Okanagan</p>
+        <h1 class="enter d1">I spot friction in everyday life and build practical fixes for it.</h1>
+        <p class="lede enter d2">Hi, I'm Andres. Scattered Canvas deadlines, short-form feeds eating my focus, an icy hillside between residence and class: my instinct is the same each time. Find what isn't working, understand the constraints, and build something that fixes it.</p>
+        <div class="byline enter d3"><span class="pill">Civil &amp; infrastructure interest</span><span class="pill">Builder</span><span class="pill">Kelowna, BC</span></div>
+      </div>
+      <aside class="hero-side enter d2" aria-label="Profile">
+        <div class="profile">
+          <div class="profile-top">
+            <img src="img/headshot.jpg" alt="Andres Gidluck" width="84" height="105">
+            <div><b>Andres Gidluck</b><span>Engineering student, UBC Okanagan</span></div>
+          </div>
+          <dl>
+            <div><dt>Project</dt><dd>APSC 169 campus mobility design: an accessible, ice-resistant switchback pathway (team of 5)</dd></div>
+            <div><dt>My lead</dt><dd>Design specs, weighted decision matrix, risk assessment, implementation plan</dd></div>
+            <div><dt>Builds</dt><dd>5 personal software tools, from a Canvas-synced planner to an Android focus app</dd></div>
+          </dl>
+          <div class="links">
+            <a class="btn primary" href="mailto:andres.gidluck@gmail.com">andres.gidluck@gmail.com</a>
+            <a class="btn" href="https://github.com/skrunkleVEVO" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </aside>
     </div>
   </header>
 
-  <section class="sec col">
+  <section class="sec col split">
     <div class="sec-head">
       <p class="kicker">Why engineering</p>
       <h2>From solo builds to systems for whole communities</h2>
     </div>
-    <div class="stack">
+    <div class="stack split-body">
       <p>Before starting my engineering degree, I built practical digital tools whenever I ran into a gap in my own daily workflow. Those projects taught me how to take an idea from a rough problem statement to a working product people actually use.</p>
       <p>I chose engineering, with a strong interest in civil engineering and real-world infrastructure, because I wanted the technical depth, physical intuition and analytical rigour to take on problems software alone can't solve. Working within building codes, material limits, terrain, safety margins and the needs of many stakeholders is how I'm scaling up from solo builds to reliable systems for entire communities.</p>
     </div>
@@ -325,8 +372,8 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
       <article class="build">
         <figure><div class="frame r169"><img src="img/app-formatnt.jpg" alt="FormatNT editor: a clip trimmed between in and out handles and cropped to 9:16" style="object-fit:cover;object-position:top"></div></figure>
         <div class="stack" style="gap:8px">
-          <p class="tag">Local media toolkit</p>
-          <h3><a href="https://github.com/skrunkleVEVO/FormatNT" target="_blank" rel="noopener">FormatNT ↗</a></h3>
+          <p class="tag">Local media toolkit <span class="pill">Under development</span></p>
+          <h3>FormatNT</h3>
           <p class="muted">A keyboard-driven desktop toolkit that downloads from 1000+ sites, converts any format to any other, compresses to an exact file size, and trims, crops or speeds up clips. Everything runs locally, GPU-accelerated when available.</p>
         </div>
       </article>
@@ -342,28 +389,28 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
     </div>
   </section>
 
-  <section class="sec col">
+  <section class="sec col split">
     <div class="sec-head">
       <p class="kicker">Skills</p>
       <h2>What I bring to a team</h2>
     </div>
-    <div class="skills">
+    <div class="skills split-body" style="gap:0">
       <div class="skill"><h3>Engineering &amp; analysis</h3><div class="chips"><span class="chip">Design specifications</span><span class="chip">Evaluation criteria</span><span class="chip">Weighted decision matrices</span><span class="chip">Trade-off analysis</span><span class="chip">Prototyping</span><span class="chip">Risk assessment</span><span class="chip">Critical-path planning</span></div></div>
       <div class="skill"><h3>Communication</h3><div class="chips"><span class="chip">Rapid prototyping</span><span class="chip">UI/UX &amp; layout</span><span class="chip">Video editing</span><span class="chip">Data visualisation</span></div></div>
       <div class="skill"><h3>Teamwork</h3><p class="muted">Practical and adaptable. I connect big-picture ideas with realistic execution, and I turn dense technical data into something engineers and non-engineers can both follow.</p></div>
     </div>
   </section>
 
-  <section class="sec col">
+  <section class="sec col split">
     <div class="sec-head">
       <p class="kicker">Beyond the classroom</p>
-      <h2>Outside class</h2>
-      <p class="muted">I spend time exploring the outdoors around Kelowna, hiking and climbing, and I pay attention to how everyday physical and digital spaces are designed.</p>
+      <h2>Outside class &amp; contact</h2>
     </div>
-    <div class="stack" style="gap:14px">
+    <div class="stack split-body" style="gap:18px">
+      <p>I spend time exploring the outdoors around Kelowna, hiking and climbing, and I pay attention to how everyday physical and digital spaces are designed.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px">
-        <a class="btn primary" href="https://github.com/skrunkleVEVO" target="_blank" rel="noopener">GitHub · skrunkleVEVO ↗</a>
-        <span class="btn"><span class="todo">Add email or LinkedIn</span></span>
+        <a class="btn primary" href="mailto:andres.gidluck@gmail.com">Email · andres.gidluck@gmail.com</a>
+        <a class="btn" href="https://github.com/skrunkleVEVO" target="_blank" rel="noopener">GitHub · skrunkleVEVO ↗</a>
       </div>
       <p class="muted">Curious about the campus mobility project? <a href="#project">Read the project entry →</a></p>
     </div>
@@ -374,11 +421,14 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
 <main id="project" data-page hidden>
   <header class="hero">
     <canvas aria-hidden="true"></canvas>
-    <div class="col">
-      <p class="kicker enter">APSC 169 · Design Challenge B3 · Sustainable mobility</p>
-      <h1 class="enter d1">Accessible, weather-resilient campus mobility at UBCO</h1>
-      <p class="lede enter d2">A safe, code-compliant switchback pathway connecting UBC Okanagan's lower academic campus to the upper residences, across the steep McKinley Escarpment.</p>
-      <div class="byline enter d3"><span class="pill">Team of 5</span><span class="pill">Fall 2026</span><span class="pill">My role: specs, decision matrix, risk, implementation</span></div>
+    <div class="col hero-grid">
+      <div class="hero-main">
+        <p class="kicker enter">APSC 169 · Design Challenge B3 · Sustainable mobility</p>
+        <h1 class="enter d1">Accessible, weather-resilient campus mobility at UBCO</h1>
+        <p class="lede enter d2">A safe, code-compliant switchback pathway connecting UBC Okanagan's lower academic campus to the upper residences, across the steep McKinley Escarpment.</p>
+        <div class="byline enter d3"><span class="pill">Team of 5</span><span class="pill">Fall 2026</span><span class="pill">My role: specs, decision matrix, risk, implementation</span></div>
+      </div>
+      <figure class="hero-side hero-shot enter d2"><div class="frame"><img src="img/p3-overall.jpg" alt="SketchUp model of the final switchback pathway on the hillside" loading="eager"></div><figcaption>The final design: a 35 m switchback pathway at a 6.65% grade.</figcaption></figure>
     </div>
   </header>
 
@@ -392,12 +442,12 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
   </div>
 
   <!-- 1 Overview -->
-  <section class="sec col">
+  <section class="sec col split">
     <div class="sec-head">
       <p class="kicker">The problem</p>
       <h2>A campus split by a hillside</h2>
     </div>
-    <div class="stack">
+    <div class="stack split-body">
       <p>UBCO is built on slopes of up to 30%. Getting between lower campus (classes, dining, transit, parking) and the upper residences means one of three bad options: a steep staircase of about 160 m with 30 cm steps, building elevators that lock after hours, or a 600 m detour up Discovery Avenue, which averages an 8.8% grade and ices over in Kelowna's freeze–thaw winters.</p>
       <p class="need">UBCO students and faculty need safe, accessible and weather-resilient pedestrian routes between lower campus and the upper residences, because of mobility constraints and hazardous weather on the routes that exist today.</p>
       <p><b>Our goal</b> was a connection that works for everyone, all year, fits the terrain and budget, and doesn't depend on energy-hungry machinery or a long detour. <b>My part:</b> I led the design specifications, the weighted decision matrix, the risk assessment and the implementation plan, and co-led research on the heated-sidewalk concept.</p>
@@ -440,12 +490,12 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
   </section>
 
   <!-- 3 Decision -->
-  <section class="sec col">
+  <section class="sec col split">
     <div class="sec-head">
       <p class="kicker">Design evolution · 24 ideas to one</p>
       <h2>Choosing with numbers, not gut feel</h2>
     </div>
-    <p>We set five design requirements: accessibility and slope compliance, weather reliability, peak capacity, safety and code compliance, and footprint. We studied precedents from CUHK's hillside transit network to heated sidewalks in Montreal and Reykjavik, then used C-Sketch and SCAMPER to generate 24 concepts. Screening cut those to seven, and I built the weighted decision matrix that ranked them.</p>
+    <div class="split-body"><p>We set five design requirements: accessibility and slope compliance, weather reliability, peak capacity, safety and code compliance, and footprint. We studied precedents from CUHK's hillside transit network to heated sidewalks in Montreal and Reykjavik, then used C-Sketch and SCAMPER to generate 24 concepts. Screening cut those to seven, and I built the weighted decision matrix that ranked them.</p></div>
   </section>
   <div class="wide">
     <div class="grid2">
@@ -469,17 +519,18 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
       <p class="note" id="wdm-note"></p>
     </div>
   </section>
-  <section class="sec col">
+  <section class="sec col split">
     <div class="sec-head">
-      <h3>Why the top scorer lost</h3>
+      <p class="kicker">The twist</p>
+      <h2>Why the top scorer lost</h2>
     </div>
-    <p>Heated sidewalks ranked first on the original weights. When I co-researched them for Discovery Avenue, the cost and energy numbers didn't hold up. Improved pathways solve the same ice problem passively, with drainage and grooved surfaces, and they stay competitive under every weighting. That's the design we developed.</p>
+    <div class="split-body"><p>Heated sidewalks ranked first on the original weights. When I co-researched them for Discovery Avenue, the cost and energy numbers didn't hold up. Improved pathways solve the same ice problem passively, with drainage and grooved surfaces, and they stay competitive under every weighting. That's the design we developed.</p>
     <div class="facts">
       <div><b>$250k–$537k</b><span>to install heating on ~1,660–1,830 m² of Discovery Ave</span></div>
       <div><b>~662 kW</b><span>peak heating load, about 99 MWh a year</span></div>
       <div><b>40+ s</b><span>peak queue for the elevator-and-bridge runner-up</span></div>
     </div>
-    <figure><div class="frame r169 white"><img src="img/elevator-bridge.jpg" alt="Tinkercad model of an elevator tower with a pedestrian bridge" style="object-fit:contain"></div><figcaption><b>Fig 6.</b>Runner-up concept: an elevator with a 70 m pedestrian bridge, modelled in Tinkercad. Best accessibility score (9.5/10), but expensive to build and inspect.</figcaption></figure>
+    <figure><div class="frame r169 white"><img src="img/elevator-bridge.jpg" alt="Tinkercad model of an elevator tower with a pedestrian bridge" style="object-fit:contain"></div><figcaption><b>Fig 6.</b>Runner-up concept: an elevator with a 70 m pedestrian bridge, modelled in Tinkercad. Best accessibility score (9.5/10), but expensive to build and inspect.</figcaption></figure></div>
   </section>
 
   <!-- 4 Prototypes -->
@@ -549,16 +600,18 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
   </div>
 
   <!-- 5 Risk & implementation -->
-  <section class="sec col" style="margin-top:32px;border-top:1px solid transparent">
+  <section class="sec col split" style="margin-top:32px;border-top:1px solid transparent">
     <div class="sec-head">
       <p class="kicker">Risk &amp; implementation · my lead areas</p>
       <h2>Making sure it can actually be built</h2>
-      <p class="muted">A design only matters if it can be built safely, on time and on budget. I led the risk assessment and co-led the implementation plan.</p>
     </div>
+    <div class="split-body">
+    <p>A design only matters if it can be built safely, on time and on budget. I led the risk assessment and co-led the implementation plan.</p>
     <div class="facts">
       <div><b>18 risks</b><span>rated by likelihood and severity</span></div>
       <div><b>82 working days</b><span>on the critical path, done by mid-August</span></div>
       <div><b>28 days float</b><span>on procurement, so supplier delays can't push back opening</span></div>
+    </div>
     </div>
   </section>
   <div class="wide stack" style="gap:32px">
@@ -581,14 +634,14 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
     <figure><div class="frame auto white"><img src="img/causal-loop.jpg" alt="Causal loop diagram linking drainage, traction, safety and pedestrian use"></div><figcaption><b>Fig 22.</b>Causal loop diagram of 18 campus mobility variables. Better drainage, traction and lighting mean fewer slips and more people using the route, which justifies maintaining it, balanced by crowding and wear.</figcaption></figure>
   </div>
 
-  <section class="sec col" style="margin-top:32px;border-top:1px solid transparent">
+  <section class="sec col split" style="margin-top:32px;border-top:1px solid transparent">
     <div class="sec-head">
       <p class="kicker">Outcome</p>
       <h2>A passive, buildable answer to a steep, icy campus</h2>
     </div>
-    <p>Our final design replaces stairs and long detours with a code-compliant switchback pathway that works around the clock, uses no heating energy, and can be built in one summer. Each feature traces back to a test: the drains from prototype 1, the grooved concrete from prototype 2, and the geometry from prototype 3.</p>
+    <div class="split-body"><p>Our final design replaces stairs and long detours with a code-compliant switchback pathway that works around the clock, uses no heating energy, and can be built in one summer. Each feature traces back to a test: the drains from prototype 1, the grooved concrete from prototype 2, and the geometry from prototype 3.</p>
     <p class="muted">Next steps would be full-scale slip testing on real concrete, a winter field trial of the drains, and a geotechnical survey of the escarpment.</p>
-    <p class="muted" style="font-size:.88rem">Team: Alex Li, Andres Gidluck, Owen Koo, Adriel Kwok, Elliott Seale · APSC 169, UBC Okanagan, 2026W1.</p>
+    <p class="muted" style="font-size:.88rem">Team: Alex Li, Andres Gidluck, Owen Koo, Adriel Kwok, Elliott Seale · APSC 169, UBC Okanagan, 2026W1.</p></div>
   </section>
 </main>
 
@@ -676,19 +729,28 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
   window.addEventListener("hashchange",show);show();
 
   // ---- twinkling circuit nodes: a handful of grid intersections fade on and off in place ----
+  // nodes only light up in the side margins, never behind the text column, so they can't hurt readability
   var bg=document.querySelector(".bgfx");
-  if(bg){
-    var cols=Math.ceil(screen.width/96)+1,rows=Math.ceil(screen.height/96)+1,used={},n=Math.min(18,Math.round(cols*rows/7));
-    for(var k=0;k<n;k++){
-      var cx=1+Math.floor(Math.random()*(cols-1)),cy=1+Math.floor(Math.random()*(rows-1)),key=cx+","+cy;
-      if(used[key]){continue}used[key]=1;
+  function placeNodes(){
+    if(!bg)return;
+    bg.querySelectorAll("b").forEach(function(e){e.remove()});
+    var W=window.innerWidth,H=window.innerHeight,content=1200,gut=(W-content)/2+8,slots=[];
+    if(gut<40)return;
+    for(var x=48;x<W;x+=48){
+      if(x>gut-6&&x<W-gut+6)continue;
+      for(var y=96;y<H;y+=48)slots.push([x,y]);
+    }
+    for(var k=0;k<Math.min(14,slots.length);k++){
+      var s=slots.splice(Math.floor(Math.random()*slots.length),1)[0];
       var dot=document.createElement("b");
-      dot.style.left=(cx*96)+"px";dot.style.top=(cy*96)+"px";
+      dot.style.left=s[0]+"px";dot.style.top=s[1]+"px";
       dot.style.setProperty("--t",(5+Math.random()*5).toFixed(1)+"s");
       dot.style.setProperty("--d",(-Math.random()*10).toFixed(1)+"s");
       bg.appendChild(dot);
     }
   }
+  placeNodes();
+  var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(placeNodes,250)});
 
   // ---- lightbox ----
   var lb=null;
