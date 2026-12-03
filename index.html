@@ -133,7 +133,7 @@ figcaption b{color:var(--ink);font-weight:600;margin-right:4px}
 /* about */
 .portrait{width:112px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:800 2.1rem var(--f-display);color:var(--ink);background:linear-gradient(135deg,#1D4ED8,#0F766E);border:1px solid var(--line-top);box-shadow:0 0 0 6px rgba(110,155,255,.08),0 20px 50px -20px rgba(29,78,216,.8);overflow:hidden;max-width:100%}
 .portrait img{width:100%;height:100%;object-fit:cover}
-.builds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.builds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:stretch}
 .build{display:flex;flex-direction:column;gap:18px;padding:18px;background:var(--surface);border:1px solid var(--line);border-top-color:rgba(148,163,184,.22);border-radius:16px}
 .build figure{margin:0}
 .build-dev{grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:24px;padding:22px}
@@ -220,7 +220,7 @@ table.risk td{padding:8px;border-radius:6px;vertical-align:top;color:var(--cell-
 .ritem ul{margin:0;padding-left:1.1em;color:var(--muted);display:grid;gap:4px;font-size:.95rem}
 footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px solid var(--line)}
 
-@media (max-width:1000px){
+@media (max-width:1100px){
   .builds{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
@@ -296,10 +296,11 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
     <div class="sec-head">
       <p class="kicker">Selected personal builds</p>
       <h2>Tools I built to fix my own problems</h2>
+      <p>Side projects from outside the course. The main work on this site is the campus mobility design project.</p>
     </div>
     <div class="builds">
       <article class="build">
-        <figure><div class="frame r169"><img src="img/app-triaj.jpg" alt="Triaj web app: the Now view with the next task, a focus timer and the day ahead" style="object-fit:cover;object-position:top"></div><figcaption>Triaj: the Now view with the next task, a focus timer and the day ahead.</figcaption></figure>
+        <figure><div class="frame r169"><img src="img/app-triaj.jpg" alt="Triaj web app: the Now view with the next task, a focus timer and the day ahead" style="object-fit:cover;object-position:top"></div></figure>
         <div class="stack" style="gap:8px">
           <p class="tag">Semester &amp; focus planner</p>
           <h3><a href="https://github.com/skrunkleVEVO/triaj" target="_blank" rel="noopener">Triaj ↗</a></h3>
@@ -307,7 +308,7 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
         </div>
       </article>
       <article class="build">
-        <figure><div class="frame r169"><img src="img/app-somefolio.jpg" alt="SomeFolio home screen: category search and a guided empty shelf" style="object-fit:cover;object-position:top"></div><figcaption>SomeFolio: category search and a guided empty shelf.</figcaption></figure>
+        <figure><div class="frame r169"><img src="img/app-somefolio.jpg" alt="SomeFolio home screen: category search and a guided empty shelf" style="object-fit:cover;object-position:top"></div></figure>
         <div class="stack" style="gap:8px">
           <p class="tag">Offline-first media tracker (PWA)</p>
           <h3><a href="https://github.com/skrunkleVEVO/SomeFolio" target="_blank" rel="noopener">SomeFolio ↗</a></h3>
@@ -315,11 +316,19 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
         </div>
       </article>
       <article class="build">
-        <figure><div class="frame r169"><img src="img/app-pixelroom.jpg" alt="PixelRoom start screen: edit a photo, make a collage, or compress photos" style="object-fit:cover;object-position:top"></div><figcaption>PixelRoom: edit a photo, make a collage, or compress photos.</figcaption></figure>
+        <figure><div class="frame r169"><img src="img/app-pixelroom.jpg" alt="PixelRoom start screen: edit a photo, make a collage, or compress photos" style="object-fit:cover;object-position:top"></div></figure>
         <div class="stack" style="gap:8px">
           <p class="tag">In-browser photo editor &amp; compressor</p>
           <h3><a href="https://github.com/skrunkleVEVO/pixelroom" target="_blank" rel="noopener">PixelRoom ↗</a></h3>
           <p class="muted">Fast social framing, collages and compression to a target file size, all in the browser. Photos stay local, with no uploads and no metadata leaks.</p>
+        </div>
+      </article>
+      <article class="build">
+        <figure><div class="frame r169"><img src="img/app-formatnt.jpg" alt="FormatNT editor: a clip trimmed between in and out handles and cropped to 9:16" style="object-fit:cover;object-position:top"></div></figure>
+        <div class="stack" style="gap:8px">
+          <p class="tag">Local media toolkit</p>
+          <h3><a href="https://github.com/skrunkleVEVO/FormatNT" target="_blank" rel="noopener">FormatNT ↗</a></h3>
+          <p class="muted">A keyboard-driven desktop toolkit that downloads from 1000+ sites, converts any format to any other, compresses to an exact file size, and trims, crops or speeds up clips. Everything runs locally, GPU-accelerated when available.</p>
         </div>
       </article>
       <article class="build build-dev">
