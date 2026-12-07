@@ -232,6 +232,11 @@ table.risk{background:var(--sunk);border-radius:var(--r)}
 .bar.sel .fill{background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 12px rgba(45,212,191,.45)}
 .bar.sel .nm{font-weight:600}
 .bar .sc{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.lca .bar{grid-template-columns:minmax(0,230px) minmax(0,1fr) 64px}
+.lca .bar .nm small{color:var(--faint);font-size:.8rem;margin-left:6px;font-weight:400}
+.lca h3{font-size:.95rem;font-weight:600;margin-top:4px}
+.lca-notes{margin:0;padding-left:1.1em;display:grid;gap:10px;font-size:.95rem;color:var(--muted)}
+.lca-notes b{color:var(--ink);font-weight:600}
 .note{font-size:.92rem;color:var(--muted)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block:1px solid var(--line)}
 .facts div{padding:18px 16px 18px 0;display:grid;gap:4px;align-content:start}
@@ -279,6 +284,8 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
   .grid3{grid-template-columns:1fr}
   .bar{grid-template-columns:22px minmax(0,1fr) 42px}
   .bar .track{grid-column:2/4;grid-row:2}
+  .lca .bar{grid-template-columns:minmax(0,1fr) 64px;row-gap:6px}
+  .lca .bar .track{grid-column:1/3;grid-row:2}
   .tabs a{padding:8px 8px;font-size:.86rem}
   .tabs a::after{left:8px;right:8px}
 }
@@ -645,6 +652,46 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
     <figure><div class="scroll-x"><div class="frame auto white" style="min-width:720px"><img src="img/gantt.jpg" alt="Gantt chart of 17 tasks across five phases over 17 weeks"></div></div><figcaption><b>Fig 21.</b>Implementation Gantt chart. Red bars are the critical path, with zero float. The grey bar is procurement (Task 1.4), which has 28 days of float.</figcaption></figure>
     <figure><div class="frame auto white"><img src="img/causal-loop.jpg" alt="Causal loop diagram linking drainage, traction, safety and pedestrian use"></div><figcaption><b>Fig 22.</b>Causal loop diagram of 18 campus mobility variables. Better drainage, traction and lighting mean fewer slips and more people using the route, which justifies maintaining it, balanced by crowding and wear.</figcaption></figure>
   </div>
+
+  <!-- 6 Materials & life-cycle carbon (Report 5, Section 4) -->
+  <section class="sec col split" style="margin-top:32px;border-top:1px solid transparent">
+    <div class="sec-head">
+      <p class="kicker">Materials &amp; life-cycle carbon</p>
+      <h2>Picking materials by their carbon over 50 years</h2>
+    </div>
+    <div class="split-body">
+    <p>For the three biggest parts of the design (the ramps and path surface, the handrails, and the drainage) we compared three materials each. Using IDEMAT carbon factors over a 50-year study period, and counting every replacement, we picked the lowest-carbon option that still performs.</p>
+    <figure class="stack">
+      <div class="wdm lca">
+        <h3>Ramps + path surface</h3>
+        <div class="bars">
+          <div class="bar sel"><span class="nm">Asphalt<small>4 installs</small></span><span class="track"><span class="fill" style="width:16.0%"></span></span><span class="sc">316.6</span></div>
+          <div class="bar sel"><span class="nm">Reinforced concrete<small>1 install</small></span><span class="track"><span class="fill" style="width:28.8%"></span></span><span class="sc">569.1</span></div>
+          <div class="bar"><span class="nm">Carbon steel<small>2 installs</small></span><span class="track"><span class="fill" style="width:100%"></span></span><span class="sc">1,979.0</span></div>
+        </div>
+        <h3>Handrails / guardrails</h3>
+        <div class="bars">
+          <div class="bar sel"><span class="nm">Stainless steel<small>1 install</small></span><span class="track"><span class="fill" style="width:29.1%"></span></span><span class="sc">13.2</span></div>
+          <div class="bar"><span class="nm">Aluminium<small>2 installs</small></span><span class="track"><span class="fill" style="width:85.0%"></span></span><span class="sc">38.6</span></div>
+          <div class="bar"><span class="nm">Galvanised steel<small>2 installs</small></span><span class="track"><span class="fill" style="width:100%"></span></span><span class="sc">45.4</span></div>
+        </div>
+        <h3>Drainage pipe</h3>
+        <div class="bars">
+          <div class="bar"><span class="nm">Concrete<small>1 install</small></span><span class="track"><span class="fill" style="width:48.1%"></span></span><span class="sc">2.5</span></div>
+          <div class="bar sel"><span class="nm">HDPE<small>1 install</small></span><span class="track"><span class="fill" style="width:53.8%"></span></span><span class="sc">2.8</span></div>
+          <div class="bar"><span class="nm">PVC<small>1 install</small></span><span class="track"><span class="fill" style="width:100%"></span></span><span class="sc">5.2</span></div>
+        </div>
+        <p class="weights">kg CO₂e per year over 50 years. Bars are scaled within each group; highlighted rows were selected.</p>
+      </div>
+      <figcaption><b>Fig 23.</b>Simplified life cycle analysis, Report 5. Carbon per year includes replacements over the study period. Selected: reinforced concrete ramp structure with an asphalt walking surface, stainless steel rails, and HDPE drainage pipe.</figcaption>
+    </figure>
+    <ul class="lca-notes">
+      <li><b>Asphalt surface:</b> lowest carbon, durable and low-maintenance. Concrete stays for the ramp structure.</li>
+      <li><b>Stainless rails:</b> no coating needed, corrosion-resistant and lowest carbon, but a higher upfront cost.</li>
+      <li><b>HDPE drains:</b> just above concrete pipe on carbon, but about 12 times lighter, and tolerant of frost and ground movement.</li>
+    </ul>
+    </div>
+  </section>
 
   <section class="sec col split" style="margin-top:32px;border-top:1px solid transparent">
     <div class="sec-head">
