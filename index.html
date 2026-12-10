@@ -253,7 +253,7 @@ table.risk td{padding:8px;border-radius:6px;vertical-align:top;color:var(--cell-
 
 /* reflection */
 .video{aspect-ratio:16/9;max-width:100%;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
-.video iframe{width:100%;height:100%;border:0;display:block}
+.video iframe,.video video{width:100%;height:100%;border:0;display:block;background:#000}
 .rlist{display:grid;gap:0}
 .ritem{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding-block:22px;border-top:1px solid var(--line)}
 .ritem .q{font:700 1rem var(--f-display)}
@@ -715,25 +715,21 @@ footer{padding-block:40px;color:var(--faint);font-size:.85rem;border-top:1px sol
     </div>
   </header>
   <section class="sec wide">
-    <!-- To embed: replace the placeholder div with
-         <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Andres Gidluck reflection video" allowfullscreen></iframe>
-         and remove the "placeholder" class from .video -->
     <figure>
-      <div class="video placeholder" id="video-slot"><span>Reflection video · embed the unlisted YouTube link here</span></div>
-      <figcaption><b>Video.</b>My reflection on the project, about five minutes.</figcaption>
+      <div class="video"><video controls preload="metadata" playsinline><source src="video/reflection.mp4" type="video/mp4">Your browser can't play this video. <a href="video/reflection.mp4">Download it here</a>.</video></div>
+      <figcaption><b>Video.</b>My reflection on the project, about three minutes.</figcaption>
     </figure>
   </section>
   <section class="sec col">
     <div class="sec-head">
       <p class="kicker">Key takeaways</p>
       <h2>Summary of the reflection</h2>
-      <p class="muted"><span class="todo">Replace these prompts with your own takeaways after recording</span></p>
     </div>
     <div class="rlist">
-      <div class="ritem"><p class="q">What?<small>What I learned</small></p><ul><li>Something you didn't know before the project</li><li>A moment that challenged your expectations, such as the top-scoring concept losing on cost and energy</li></ul></div>
-      <div class="ritem"><p class="q">So what?<small>Why it matters</small></p><ul><li>Why this matters to you as a future engineer</li><li>How it connects to the course or to your own builds</li></ul></div>
-      <div class="ritem"><p class="q">Now what?<small>What I'll do next</small></p><ul><li>What you'll do differently on the next project</li><li>One concrete step you'll take</li></ul></div>
-      <div class="ritem"><p class="q">Information gap<small>How I closed it</small></p><ul><li>One specific knowledge or skill gap you hit</li><li>The technical and non-technical sources you used, and what you'd read next</li></ul></div>
+      <div class="ritem"><p class="q">What?<small>What I learned</small></p><ul><li>Ideas that sound good in theory hit real constraints fast. Most of my research for the design specs and decision matrix went into checking plausibility: has this been done before, where, and under what conditions?</li><li>Testing and looking closely at codes, costs and site limits showed how much a design has to change once it leaves the original idea.</li></ul></div>
+      <div class="ritem"><p class="q">So what?<small>Why it matters</small></p><ul><li>Building tools for myself is one thing. Building safe, accessible mobility for everyone on campus is another, and that difference is why engineering matters to me.</li><li>Taking an idea from theory to something that can actually be built is the hard part, and plausibility alone raises real difficulties.</li></ul></div>
+      <div class="ritem"><p class="q">Now what?<small>What I'll do next</small></p><ul><li>Test hard constraints and risky assumptions right away, instead of getting attached to an idea too early.</li><li>On this project I had a picture of how it should go, and research showed parts of it weren't possible. Next time I'll test before committing.</li></ul></div>
+      <div class="ritem"><p class="q">Information gap<small>How I closed it</small></p><ul><li>Early on I had no real intuition for what is plausible: building codes, costs, weather data and construction planning were all new to me.</li><li>I closed it by researching precedents, how other schools on hillsides improved their mobility, and by digging into the codes and data behind each idea.</li><li>Next I want to build my CAD skills and go deeper into building codes, so my ideas start from what's plausible before I fixate on a solution.</li></ul></div>
     </div>
   </section>
 </main>
